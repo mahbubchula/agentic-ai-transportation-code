@@ -1,0 +1,85 @@
+Fig 5.2  temperature
+  T=0.3: p=[0.918 0.064 0.017 0.001 0.   ]  entropy=0.480 bits
+  T=0.7: p=[0.631 0.201 0.114 0.036 0.018]  entropy=1.518 bits
+  T=1.0: p=[0.508 0.228 0.153 0.069 0.042]  entropy=1.854 bits
+  T=1.5: p=[0.402 0.236 0.181 0.106 0.076]  entropy=2.091 bits
+
+Example 5.1  self consistency
+  marginal single sample distribution of the mixture: [0.62 0.27 0.11]
+  k= 1: independent 0.6200   correlated (mixture) 0.6200
+  k= 3: independent 0.7182   correlated (mixture) 0.7027
+  k= 5: independent 0.7901   correlated (mixture) 0.7530
+  k= 7: independent 0.8477   correlated (mixture) 0.7845
+  k= 9: independent 0.8846   correlated (mixture) 0.8004
+  k=15: independent 0.9471   correlated (mixture) 0.8166
+  k=25: independent 0.9836   correlated (mixture) 0.8149
+  k=41: independent 0.9970   correlated (mixture) 0.8075
+  limit as k grows: independent 1.0000, mixture 0.8000
+  pairwise bound exp(-k gap^2 / 2) at k=9: 0.5222  (union over 2 rivals: 1.0443)
+  pairwise bound exp(-k gap^2 / 2) at k=25: 0.1645  (union over 2 rivals: 0.3289)
+
+Example 5.2  typed tool calls
+  none                   exact: wrong executed 0.1700, escalated 0.00000, attempts 1.000 | simulated: 0.1693, 0.00000, 1.000
+     residual by type (exact): {'malformed': 0.04, 'out_of_range': 0.05, 'unit_error': 0.02, 'wrong_intersection': 0.03, 'swapped_split': 0.03}
+  schema                 exact: wrong executed 0.1354, escalated 0.00006, attempts 1.042 | simulated: 0.1334, 0.00004, 1.042
+     residual by type (exact): {'out_of_range': 0.0521, 'unit_error': 0.0208, 'wrong_intersection': 0.0312, 'swapped_split': 0.0312}
+  schema+range           exact: wrong executed 0.0673, escalated 0.00133, attempts 1.122 | simulated: 0.0682, 0.00141, 1.122
+     residual by type (exact): {'wrong_intersection': 0.0337, 'swapped_split': 0.0337}
+  schema+range+context   exact: wrong executed 0.0469, escalated 0.00215, attempts 1.146 | simulated: 0.0479, 0.00239, 1.148
+     residual by type (exact): {'wrong_intersection': 0.0125, 'swapped_split': 0.0344}
+
+Example 5.3  BM25 retrieval
+  corpus: 36 passages, average length 15.3 tokens after stopword removal
+  lexical                recall@1 1.000  recall@3 1.000  recall@5 1.000  MRR 1.000
+  paraphrased            recall@1 0.278  recall@3 0.278  recall@5 0.278  MRR 0.301
+  paraphrased_expanded   recall@1 0.944  recall@3 1.000  recall@5 1.000  MRR 0.972
+  paraphrased queries with the relevant passage outside the top 5: [('P04', 36), ('P05', 36), ('P16', 36), ('P27', 36), ('P31', 36), ('P33', 36), ('P35', 36), ('P18', 36), ('P19', 36), ('P08', 36), ('P10', 36), ('P06', 36), ('P11', 12)]
+  paraphrased queries with no word in common with their passage: ['P04', 'P05', 'P16', 'P27', 'P31', 'P33', 'P35', 'P18', 'P19', 'P08', 'P10', 'P06'] 12
+
+Example 5.4  layered verification
+  unacceptable proposals: 0.2266
+    branch correct            share 0.800  unacceptable within branch 0.140
+    branch ignores_diversion  share 0.120  unacceptable within branch 0.393
+    branch swapped            share 0.050  unacceptable within branch 0.744
+    branch ped_violation      share 0.030  unacceptable within branch 1.000
+  margin 0.00: self: unacceptable accepted 0.0833 false rej 0.044  A: unacceptable accepted 0.0465 false rej 0.057  B: unacceptable accepted 0.0284 false rej 0.101  A&B: unacceptable accepted 0.0162 false rej 0.143
+  margin 0.04: self: unacceptable accepted 0.0737 false rej 0.172  A: unacceptable accepted 0.0319 false rej 0.195  B: unacceptable accepted 0.0154 false rej 0.260  A&B: unacceptable accepted 0.0065 false rej 0.324
+  margin 0.08: self: unacceptable accepted 0.0632 false rej 0.345  A: unacceptable accepted 0.0185 false rej 0.380  B: unacceptable accepted 0.0069 false rej 0.454  A&B: unacceptable accepted 0.0019 false rej 0.529
+  margin 0.04, conditional on unacceptable: miss A 0.1409, miss B 0.0681, product 0.0096, actual joint 0.0289, Frechet upper 0.0681
+    correct            unacceptable  44795  miss self 0.224  miss A 0.224  miss B 0.078  miss A&B 0.048
+    ignores_diversion  unacceptable  18823  miss self 1.000  miss A 0.112  miss B 0.112  miss A&B 0.020
+    swapped            unacceptable  14931  miss self 0.041  miss A 0.041  miss B 0.039  miss A&B 0.007
+    ped_violation      unacceptable  12094  miss self 0.000  miss A 0.000  miss B 0.000  miss A&B 0.000
+
+Example 5.5  calibration and conformal abstention
+  accuracy of plurality answers: 0.8545; mean stated confidence 0.9172
+  ECE stated confidence 0.0628; ECE agreement score 0.1578
+  AUROC stated 0.7038; AUROC agreement 0.8689
+  stated confidence, escalating the lowest 25.96% (same rate as agreement threshold 0.6): risk 0.0744
+  naive rule (answer if stated >= 0.90): answered 0.6416, wrong and answered 0.0566, accuracy when answered 0.9118
+  CRC alpha 0.05: mean realized risk 0.0341, 5th to 95th percentile 0.0199 to 0.0425, share of trials above alpha 0.000
+     mean escalation rate 0.2669; accuracy when answered 0.9538; thresholds chosen {np.float64(0.6): 1900, np.float64(0.7): 100}
+     threshold 0.10: escalation 0.0000, risk 0.1455
+     threshold 0.20: escalation 0.0000, risk 0.1455
+     threshold 0.30: escalation 0.0000, risk 0.1455
+     threshold 0.40: escalation 0.0000, risk 0.1455
+     threshold 0.50: escalation 0.0920, risk 0.0945
+     threshold 0.60: escalation 0.2596, risk 0.0352
+     threshold 0.70: escalation 0.4244, risk 0.0100
+     threshold 0.80: escalation 0.5930, risk 0.0021
+     threshold 0.90: escalation 0.7590, risk 0.0003
+     threshold 1.00: escalation 0.9049, risk 0.0000
+     threshold 1.01: escalation 1.0000, risk 0.0000
+
+Example 5.6  comparison with baselines
+  (a) fixed nominal plan                 mean delay  43.74 s/veh  95th pct   69.74  unacceptable executed 0.3938
+  (b) detector rule                      mean delay  39.40 s/veh  95th pct   56.70  unacceptable executed 0.2219
+  (c) language model alone               mean delay  52.26 s/veh  95th pct   94.95  unacceptable executed 0.1981
+  (d) language model, verified           mean delay  38.86 s/veh  95th pct   55.19  unacceptable executed 0.1495
+  (e) rule with operator coded report    mean delay  36.34 s/veh  95th pct   46.67  unacceptable executed 0.0000
+  (g) rule with model coded report       mean delay  36.42 s/veh  95th pct   46.79  unacceptable executed 0.0043
+  (f) oracle split                       mean delay  36.19 s/veh  95th pct   46.40  unacceptable executed 0.0000
+  verified policy: share of model proposals rejected 0.1748
+   D in [0,100): (a) 30.9  (b) 31.0  (c) 44.0  (d) 31.5  (e) 30.6  (g) 30.7  (f) 30.5
+   D in [100,200): (a) 40.0  (b) 37.5  (c) 50.3  (d) 37.3  (e) 35.3  (g) 35.4  (f) 35.2
+   D in [200,300): (a) 60.3  (b) 49.7  (c) 62.4  (d) 47.8  (e) 43.1  (g) 43.2  (f) 42.9

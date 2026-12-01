@@ -1,0 +1,27 @@
+Example 1.2
+  flow ratios y1=0.611, y2=0.167, Y=0.778; Webster optimal cycle C0=90.0 s
+  full authority optimum: g1=61.9 s, g2=18.1 s, D=11.865 veh h/h
+     major: x=0.889, delay/veh=23.0 s
+     minor: x=0.827, delay/veh=58.2 s
+  approved plan g1=57: D=21.126 veh h/h, x1=0.965
+  bounded authority [54, 60] optimum: g1=60.0 s, D=12.817 veh h/h
+  price of bounded authority = 0.953 veh h/h = 8.0% of optimum
+  gain of agent over approved plan = 8.309 veh h/h
+  Webster equal degree of saturation split: g1=62.9 s, D=12.290
+Example 1.3
+  p=0.95: no verifier success p^k = 0.663
+    independent verifier (d=0.9): q=0.0925 a_c=0.9860 a_w=0.0055 e=0.00856
+      success=0.957 undetected=0.043 escalations per run=0.068 expected attempts=8.74
+      escalations per 100 runs=6.8
+    common mode, rho=0.5 (d=0.45): q=0.0700 a_c=0.9657 a_w=0.0294 e=0.00490
+      success=0.787 undetected=0.213 escalations per run=0.039 expected attempts=8.56
+      escalations per 100 runs=3.9
+  p=0.99: no verifier success p^k = 0.923
+    independent verifier (d=0.9): q=0.0585 a_c=0.9955 a_w=0.0011 e=0.00342
+      success=0.992 undetected=0.008 escalations per run=0.027 expected attempts=8.47
+      escalations per 100 runs=2.7
+    common mode, rho=0.5 (d=0.45): q=0.0540 a_c=0.9913 a_w=0.0058 e=0.00292
+      success=0.955 undetected=0.045 escalations per run=0.023 expected attempts=8.43
+      escalations per 100 runs=2.3
+  wrote fig01_07_data.csv
+  wrote fig01_08_data.csv

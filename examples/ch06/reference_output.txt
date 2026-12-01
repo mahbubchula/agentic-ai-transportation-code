@@ -1,0 +1,56 @@
+Example 6.1  perception errors in counts
+  true flows [900. 300.], ideal greens [60. 20.], delay 21.96 s/veh
+  day   raw       mean est [868.2 280. ]  bias [-31.8 -20. ]  sd [59.  33.5]  minor green 19.51 s  minor x 0.777  delay  22.84 s/veh  P(minor x>1) 0.012
+  day   corrected mean est [900.2 300. ]  bias [0.2 0. ]  sd [61.5 36.4]  minor green 20.00 s  minor x 0.759  delay  22.66 s/veh  P(minor x>1) 0.007
+  day   corrected estimator theoretical sd (veh/h): [12.9 11.1] ; with Poisson arrivals added: [61.4 36.4]
+  night raw       mean est [830.2 199.9]  bias [ -69.8 -100.1]  sd [57.6 28.3]  minor green 15.53 s  minor x 0.982  delay  30.61 s/veh  P(minor x>1) 0.399
+  night corrected mean est [900.2 299.8]  bias [ 0.2 -0.2]  sd [64.  47.1]  minor green 19.95 s  minor x 0.765  delay  23.18 s/veh  P(minor x>1) 0.027
+  night corrected estimator theoretical sd (veh/h): [22.3 32. ] ; with Poisson arrivals added: [64.  47.1]
+
+Example 6.2  Kalman fusion of loop and probe speeds
+  loop only              RMSE  6.79 km/h   during incident  6.82   detection lag of drop below 60 km/h  1.1 min
+  probes only            RMSE  5.37 km/h   during incident  6.13   detection lag of drop below 60 km/h  1.1 min
+  fused                  RMSE  5.80 km/h   during incident  5.86   detection lag of drop below 60 km/h  0.9 min
+  fused, bias estimated  RMSE  3.06 km/h   during incident  3.13   detection lag of drop below 60 km/h  0.4 min
+  static fusion of one loop reading and two probes: weight on loop 0.818, fused sd 3.62 km/h, bias passed through 4.91 km/h
+
+Example 6.3  CTM and ensemble Kalman filter
+  fundamental diagram: capacity 6000 veh/h, critical density 60 veh/km, jam density 360 veh/km; incident capacity 4000 veh/h at cell 14
+  true queue reaches cell 12 at 25.5 min on average (incident starts at 20 min)
+  in run 1 the queue reaches the loop at cell 9 at 38.5 min
+  queue reaches the loop at cell 9 at 38.4 min on average (in 20 of 20 runs); that is 12.9 min after it reaches cell 12
+  model only        density RMSE  32.0 veh/km  during incident  42.9  queue detection lag at cell 12: never (missed in 20 of 20)
+  loops only        density RMSE  28.2 veh/km  during incident  29.8  queue detection lag at cell 12:  19.0 min (missed in 0 of 20)
+  loops and probes  density RMSE   7.2 veh/km  during incident   9.5  queue detection lag at cell 12:   1.1 min (missed in 0 of 20)
+
+Example 6.4  incident clearance forecasts
+  fitted log model residual sd 0.502; Gaussian half width 0.825; conformal half width 0.736
+  before shift coverage of nominal 90%: Gaussian 0.928 (heavy 0.783, other 0.964); conformal 0.902 (heavy 0.732, other 0.945)
+  after shift  coverage of nominal 90%: Gaussian 0.891 (heavy 0.604, other 0.963); conformal 0.865 (heavy 0.552, other 0.943)
+  stream: fixed conformal coverage before 0.899, after 0.864; adaptive before 0.899, after 0.901, last 1500 after shift 0.901
+  decision with median forecast : mean arrival 32.73 min, regret vs oracle 4.43 min, stays 0.617
+  decision with mean forecast   : mean arrival 32.09 min, regret vs oracle 3.78 min, stays 0.471
+  decision with always divert   : mean arrival 34.00 min, regret vs oracle 5.69 min, stays 0.000
+  decision with always stay     : mean arrival 39.43 min, regret vs oracle 11.12 min, stays 1.000
+  oracle mean arrival 28.31 min; median clearance 24.3, mean 33.4 min
+
+Example 6.5  sensor fault detection
+  Shewhart |r|>3  false alarms per day   3.74  mean detection delay   56.8 min (bias at detection 1.14 sigma)
+  Shewhart |r|>4  false alarms per day   0.07  mean detection delay  107.2 min (bias at detection 2.14 sigma)
+  CUSUM h=4       false alarms per day  18.88  mean detection delay   21.5 min (bias at detection 0.43 sigma)
+  CUSUM h=8       false alarms per day   1.90  mean detection delay   34.6 min (bias at detection 0.69 sigma)
+  CUSUM h=12      false alarms per day   0.22  mean detection delay   42.2 min (bias at detection 0.84 sigma)
+  figure trace: drift starts at minute 300, CUSUM h=8 alarms at minute 328
+
+Example 6.6  age of information and cooperative perception
+  stopping distance at 50 km/h with 0.5 s reaction and 6 m/s2: 23.0 m
+  p=0.0: average age simulated 100.0 ms, formula 100.0 ms
+  p=0.3: average age simulated 142.7 ms, formula 142.9 ms
+  loss 0.0: P(stop in time) independent 0.972, bursty 0.972; mean delay detection to receipt 100 vs 100 ms; formula average age 100 ms
+  loss 0.1: P(stop in time) independent 0.969, bursty 0.937; mean delay detection to receipt 111 vs 198 ms; formula average age 111 ms
+  loss 0.2: P(stop in time) independent 0.963, bursty 0.900; mean delay detection to receipt 126 vs 300 ms; formula average age 125 ms
+  loss 0.3: P(stop in time) independent 0.957, bursty 0.861; mean delay detection to receipt 143 vs 398 ms; formula average age 143 ms
+  loss 0.4: P(stop in time) independent 0.944, bursty 0.827; mean delay detection to receipt 167 vs 490 ms; formula average age 167 ms
+  loss 0.5: P(stop in time) independent 0.932, bursty 0.791; mean delay detection to receipt 200 vs 588 ms; formula average age 200 ms
+  onboard sensors only (line of sight at 20 m): P(stop in time) = 0, since 23.0 m > 20 m
+  perfect instantaneous information: P(stop in time) 1.000

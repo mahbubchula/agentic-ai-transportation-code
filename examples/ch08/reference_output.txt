@@ -1,0 +1,73 @@
+Example 8.1  incident detection alarms
+  evaluations per hour 600, incident evaluations per hour 0.60
+  likelihood ratio criterion beta = 9.99, c* = 2.408
+  at c*: hit rate 0.863, false alarm rate 0.0080, precision 0.097
+  alarms per hour 5.33, true alarms per hour 0.52
+  cost per hour, full response 5.22 veh h
+  probability matching: response 0.097, effective detection 0.084, cost per hour 22.18
+  criterion optimal under matching: c = 3.563, hit 0.475, false alarm 0.00018, precision 0.722, effective detection 0.343, alarms per hour 0.395, cost per hour 15.81
+  two tier display: low tier precision 0.047, effective detection 0.361, cost per hour 15.46
+  enforced verification at c*: effective detection 0.863, operator checks per hour 5.33
+
+Example 8.2  reliance and complementarity
+  (a) always accept: 0.8500
+  (b) operator alone: 0.7500
+  (c) uniform reliance, reject 20% at random: 0.8300
+  (d) discerning d=1: k=1.136, TPR=0.446, FPR=0.1280, reject rate 0.176, accuracy 0.8730
+  (e) discerning d=2: k=1.318, TPR=0.752, FPR=0.0938, reject rate 0.193, accuracy 0.9147
+  (f) discerning d=2, correlated errors: k=1.454, TPR=0.707, FPR=0.0729, reject rate 0.168, accuracy 0.8855
+  (g) discerning d=1, over reliance, rejects 5%: k=1.921, TPR=0.178, FPR=0.0273, accuracy 0.8643
+      check: (1-a) TPR h_w = 0.0201 versus a FPR (1-h_r) = 0.0058
+  (h) discerning d=1, under reliance, rejects 40%: k=0.405, TPR=0.724, FPR=0.3428, accuracy 0.8586
+      check: (1-a) TPR h_w = 0.0815 versus a FPR (1-h_r) = 0.0728
+  h_r under correlated errors = 0.8029
+  weaker agent a=0.70, d=1: k=0.249, TPR=0.774, FPR=0.402, accuracy 0.8038
+  discrimination needed for one point above the better member (a=0.85 independent): d = 0.69
+  discrimination needed for one point above the better member (a=0.85 correlated): d = 1.01
+  discrimination needed for one point above the better member (a=0.70 independent): d = 0.36
+
+Example 8.3  confidence displays
+  agent accuracy 0.8489
+  none               accuracy 0.8652  reviewed 0.250  errors corrected 0.0198  correct plans overturned 0.0035
+  calibrated_budget  accuracy 0.8854  reviewed 0.250  errors corrected 0.0396  correct plans overturned 0.0030
+  calibrated_rule    accuracy 0.8876  reviewed 0.272  errors corrected 0.0420  correct plans overturned 0.0033
+  overconf_rule      accuracy 0.8489  reviewed 0.000  errors corrected 0.0000  correct plans overturned 0.0000
+  overconf_rank      accuracy 0.8854  reviewed 0.250  errors corrected 0.0396  correct plans overturned 0.0030
+  all                accuracy 0.9134  reviewed 1.000  errors corrected 0.0785  correct plans overturned 0.0139
+  share of the full review gain: calibrated 25% 0.566, random 25% 0.252
+  calibrated threshold for 25% budget: 0.791; P(p < 0.80) = 0.272
+  mean shown confidence (overconfident) 0.963; share shown below 0.80 0.0000
+
+Example 8.4  traffic management centre during a major incident
+  fixed threshold 0.046: escalations during incident 92.4 per hour against capacity 40 per hour
+  adaptive threshold during incident (one operator) 0.1467; (two operators) 0.0933
+  fixed            total cost  5714.1 (sd 1106.3) veh h | wrong 562.2 review 276.3 wait 4875.5 fallback 0.0 | wrong actions 11.24 | fallbacks 0.0 | peak backlog 109.6 | mean wait in incident 82.2 min
+  adaptive         total cost  1195.7 (sd 257.6) veh h | wrong 574.8 review 160.6 wait 271.0 fallback 189.2 | wrong actions 11.49 | fallbacks 47.3 | peak backlog 14.9 | mean wait in incident 11.5 min
+  adaptive_backup  total cost   977.1 (sd 203.7) veh h | wrong 510.0 review 216.6 wait 210.5 fallback 39.9 | wrong actions 10.20 | fallbacks 10.0 | peak backlog 15.6 | mean wait in incident 6.3 min
+
+Example 8.5  takeover readiness
+  no handheld: lognormal median 2.36 s, sigma 0.385
+  handheld: lognormal median 3.35 s, sigma 0.385
+  no handheld: P(not ready by 4 s) = 0.0851, P(not ready by 7 s) = 0.0024, P(not ready by 10 s) = 0.0001
+      budget for 95% 4.44 s, 99% 5.78 s, 99.9% 7.76 s
+  handheld: P(not ready by 4 s) = 0.3231, P(not ready by 7 s) = 0.0280, P(not ready by 10 s) = 0.0023
+      budget for 95% 6.32 s, 99% 8.21 s, 99.9% 11.02 s
+  handheld + 3% disengaged: P(not ready by 4 s) = 0.3402, P(not ready by 7 s) = 0.0427, P(not ready by 10 s) = 0.0094
+      budget for 95% 6.75 s, 99% 9.84 s, 99.9% 17.06 s
+  handheld + 3% disengaged, early warning: P(not ready by 4 s) = 0.3229, P(not ready by 7 s) = 0.0312, P(not ready by 10 s) = 0.0040
+      budget for 95% 6.40 s, 99% 8.54 s, 99.9% 12.93 s
+  MRM per 1000 requests (no handheld): 0.09
+  MRM per 1000 requests (handheld): 2.27
+  MRM per 1000 requests (handheld + 3% disengaged): 9.39
+  MRM per 1000 requests (handheld + 3% disengaged, early warning): 3.96
+  Proposition 8.5 lower bound for 99.9% readiness with 3% disengaged: 17.02 s
+  sensing limited budget 3.50 s: P(not ready) handheld+disengaged 0.4697
+
+Example 8.6  skill decay and drills
+  no drills                          proficiency at 24 months 0.427, average 0.574, mishandled failures per 100 operators 170.3, drill hours 0
+  annual drill                       proficiency at 24 months 0.861, average 0.663, mishandled failures per 100 operators 134.8, drill hours 8, steady state range 0.503 to 0.861, steady state average 0.639
+  quarterly drills                   proficiency at 24 months 0.910, average 0.831, mishandled failures per 100 operators 67.8, drill hours 32, steady state range 0.751 to 0.910, steady state average 0.825
+  monthly drills                     proficiency at 24 months 0.934, average 0.903, mishandled failures per 100 operators 38.7, drill hours 96, steady state range 0.872 to 0.934, steady state average 0.902
+  weekly manual shift, no drills     proficiency at 24 months 0.602, average 0.748, mishandled failures per 100 operators 100.9, drill hours 0
+  weekly manual shift, annual drill  proficiency at 24 months 0.901, average 0.816, mishandled failures per 100 operators 73.6, drill hours 8, steady state range 0.704 to 0.901, steady state average 0.794
+  drill hours per mishandled failure avoided: none to quarterly 31 h, quarterly to monthly 220 h

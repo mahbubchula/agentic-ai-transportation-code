@@ -1,0 +1,78 @@
+========================================================================
+Example 11.1  Bus bunching and holding control
+beta = lambda b = 0.075; growth of alternating deviations per stop 1+2beta = 1.150
+growth over 29 stops without control (alternating mode): 57.6
+Proposition 11.1(b): f=1/2 stable iff 4 k beta (1+beta) <= 1, i.e. k <= 3.10
+  k=1: max gain per control segment with f=1/2: 1.000
+  k=3: max gain per control segment with f=1/2: 1.000
+  k=4: max gain per control segment with f=1/2: 1.014
+  k=5: max gain per control segment with f=1/2: 1.054
+Scenario A: drift 0%, disruption probability per link 0%
+  No control             CV at last stop  1.45 | bunched 56.4% | mean wait 5.01 min | trip time  48.7 min
+  Schedule, 20 s slack   CV at last stop  0.12 | bunched  0.7% | mean wait 3.05 min | trip time  47.0 min
+  Schedule, 40 s slack   CV at last stop  0.05 | bunched  0.0% | mean wait 3.02 min | trip time  49.9 min
+  Headway, 20 s slack    CV at last stop  0.17 | bunched  0.0% | mean wait 3.06 min | trip time  46.8 min
+Scenario B: drift 10%, disruption probability per link 1%
+  No control             CV at last stop  1.53 | bunched 57.1% | mean wait 5.29 min | trip time  53.8 min
+  Schedule, 20 s slack   CV at last stop  1.02 | bunched 30.7% | mean wait 4.00 min | trip time  51.3 min
+  Schedule, 40 s slack   CV at last stop  0.66 | bunched 14.3% | mean wait 3.50 min | trip time  51.8 min
+  Headway, 20 s slack    CV at last stop  0.63 | bunched  6.2% | mean wait 3.44 min | trip time  52.3 min
+  wait with perfectly regular headways: 3.00 min
+========================================================================
+Example 11.2  Greedy against batch matching
+mean trip length 5.33 km, 16.0 min; rough capacity 11.1 requests/min
+  demand  6.0/min | greedy: pickup 2.32 min, wait  2.32 min, served 100.0% | batch: pickup 2.24 min, wait  2.41 min, served 100.0%
+  demand  9.0/min | greedy: pickup 6.84 min, wait  8.31 min, served 96.5% | batch: pickup 4.76 min, wait  5.05 min, served 99.6%
+  demand 10.0/min | greedy: pickup 8.97 min, wait 13.10 min, served 81.6% | batch: pickup 5.06 min, wait  6.05 min, served 94.1%
+  demand 9/min, batch every 60 s: pickup 4.41 min, wait 4.91 min, served 99.6%
+========================================================================
+Example 11.3  Rebalancing idle vehicles under directional demand
+  alpha 0.00: wait centre 1.74 min, periphery 5.77 min; empty km per trip: pickup 1.47 + rebalancing 0.00 = 1.47
+  alpha 0.25: wait centre 1.61 min, periphery 3.21 min; empty km per trip: pickup 0.85 + rebalancing 1.05 = 1.91
+  alpha 0.50: wait centre 1.80 min, periphery 3.12 min; empty km per trip: pickup 0.85 + rebalancing 1.46 = 2.32
+  alpha 1.00: wait centre 2.29 min, periphery 3.49 min; empty km per trip: pickup 0.99 + rebalancing 2.15 = 3.14
+========================================================================
+Example 11.4  Fleet size, waiting time and pooling
+theoretical constant c = 0.627; simulation (demand 8.0/min): mean idle 52.1, pickup 2.79 min, effective c = 0.840
+formula with theoretical c predicts pickup 2.01 min for 200 vehicles
+  target pickup 2 min: solo fleet   246 (idle  102, busy  144); pooled (r=0.7)   207
+  target pickup 3 min: solo fleet   197 (idle   45, busy  152); pooled (r=0.7)   159
+  target pickup 5 min: solo fleet   184 (idle   16, busy  168); pooled (r=0.7)   146
+  fleet is smallest at W* = 4.67 min, N_min = 184; fewer vehicles cannot serve 8.0/min
+  a fleet of 190 has two steady states: pickup 3.43 min and 6.57 min
+  demand 9/min: W* = 4.49 min, N_min = 205
+  demand 10/min: W* = 4.33 min, N_min = 225
+  pooled riders: in-vehicle time 16.0 min becomes 20.0 min with a 25% detour
+========================================================================
+Example 11.5  Fixed route against demand responsive service
+  density   2 pax/h/km2: fixed route $13.17/pax (1 buses, headway 28 min) | demand responsive $11.17/pax (2 vans, 2.6 pax per tour, tour 20 min)
+        weighted user minutes: fixed 44.0, responsive 24.6
+  density   4 pax/h/km2: fixed route $10.99/pax (1 buses, headway 28 min) | demand responsive $10.25/pax (3 vans, 4.2 pax per tour, tour 24 min)
+        weighted user minutes: fixed 44.0, responsive 27.8
+  density   8 pax/h/km2: fixed route $ 8.89/pax (2 buses, headway 14 min) | demand responsive $ 9.85/pax (6 vans, 4.2 pax per tour, tour 24 min)
+        weighted user minutes: fixed 33.5, responsive 25.8
+  density  15 pax/h/km2: fixed route $ 7.75/pax (3 buses, headway 9 min) | demand responsive $ 9.63/pax (10 vans, 5.2 pax per tour, tour 26 min)
+        weighted user minutes: fixed 30.0, responsive 27.3
+  density  40 pax/h/km2: fixed route $ 6.53/pax (4 buses, headway 7 min) | demand responsive $ 9.47/pax (27 vans, 5.1 pax per tour, tour 26 min)
+        weighted user minutes: fixed 28.2, responsive 26.3
+  crossover: fixed route cheaper from about 5.25 pax/h/km2
+  Proposition 11.3: demand responsive floor F_D = $9.37 at m = 5.4; fixed route limit $4.60
+  period  5- 6 h: fixed route $   211, demand responsive $   179 (-15.2%)
+  period  6- 9 h: fixed route $  3389, demand responsive $  4442 (+31.1%)
+  period  9-15 h: fixed route $  2383, demand responsive $  2348 (-1.5%)
+  period 15-19 h: fixed route $  3932, demand responsive $  4998 (+27.1%)
+  period 19-23 h: fixed route $  1040, demand responsive $   937 (-9.9%)
+  daily passengers 1320; plan: 5-6 responsive, 6-9 fixed, 9-15 responsive, 15-19 fixed, 19-23 responsive
+  Fixed route all day        total social cost $  10955  ($8.30 per passenger)
+  Demand responsive all day  total social cost $  12903  ($9.78 per passenger)
+  Switching by period        total social cost $  10784  ($8.17 per passenger)
+  switching saves 1.6% against fixed route all day
+========================================================================
+Example 11.6  Trip planner with a routing tool and layered checks
+per attempt error rate with the tool: 16.8% (wrong stop resolved 4.0%, wrong date or time 5.0%, step free omitted 1.8%, disrupted leg 4.0%, misreported output 2.0%)
+  No tool                wrong itinerary delivered 30.0%
+  Tool only              wrong itinerary delivered 16.8% | escalated 0.00% | attempts per task 1.00 | residual: wrong stop resolved 4.0%, wrong date or time 5.0%, step free omitted 1.8%, disrupted leg 4.0%, misreported output 2.0%
+  + replay check         wrong itinerary delivered 15.2% | escalated 0.00% | attempts per task 1.02 | residual: wrong stop resolved 4.1%, wrong date or time 5.2%, step free omitted 1.9%, disrupted leg 4.1%, misreported output 0.0%
+  + constraint check     wrong itinerary delivered 10.1% | escalated 0.04% | attempts per task 1.08 | residual: wrong stop resolved 4.4%, wrong date or time 1.1%, step free omitted 0.2%, disrupted leg 4.3%, misreported output 0.0%
+  + alert check          wrong itinerary delivered  6.3% | escalated 0.15% | attempts per task 1.12 | residual: wrong stop resolved 4.5%, wrong date or time 1.1%, step free omitted 0.2%, disrupted leg 0.5%, misreported output 0.1%
+  + stop confirmation    wrong itinerary delivered  3.3% | escalated 0.27% | attempts per task 1.16 | residual: wrong stop resolved 1.4%, wrong date or time 1.2%, step free omitted 0.2%, disrupted leg 0.5%, misreported output 0.1%

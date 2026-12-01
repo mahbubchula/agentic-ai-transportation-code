@@ -1,0 +1,75 @@
+========================================================================
+Example 15.1  Doubt in the claim that spillback stays below its target
+  argument A alone: doubt 0.188 (union bound 0.20)
+  argument B alone: doubt 0.1065
+  A and B if fully independent: 0.0200
+  A and B sharing detector validity: 0.0582 (common cause share 86%)
+  with a second, diverse detector check (detector doubt 0.01): 0.0185
+  change: new policy model       -> evidence to redo: rare_event
+  change: detector replacement   -> evidence to redo: calibration, detector_validity, monitor
+  change: software release       -> evidence to redo: gate_verified, monitor
+  change: corridor widening      -> evidence to redo: calibration, rare_event
+========================================================================
+Example 15.2  CUSUM monitor of daily queue overrides
+  CUSUM h=2.0: mean days to false alarm 36; mean days to detect doubling 3.2
+  CUSUM h=3.0: mean days to false alarm 117; mean days to detect doubling 4.7
+  CUSUM h=4.0: mean days to false alarm 343; mean days to detect doubling 6.1
+  CUSUM h=5.0: mean days to false alarm 814; mean days to detect doubling 7.1
+  CUSUM h=6.0: mean days to false alarm 2034; mean days to detect doubling 8.6
+  daily limit (alarm if >= 6): mean days to false alarm 58; to detect 4.7
+  daily limit (alarm if >= 7): mean days to false alarm 219; to detect 9.0
+  daily limit (alarm if >= 8): mean days to false alarm 876; to detect 19.6
+  daily limit (alarm if >= 9): mean days to false alarm 2641; to detect 46.5
+  illustrative path (shift after day 60, h=4): first alarm on day 64
+========================================================================
+Example 15.3  Speed estimation from probe reports under a Sybil attack
+  0 identities                : est. speed mean 60.0 / median 60.0 / trimmed 60.0 km/h; false alarm rate 0.000 / 0.000 / 0.000
+  1 identities                : est. speed mean 57.2 / median 59.5 / trimmed 59.4 km/h; false alarm rate 0.000 / 0.000 / 0.000
+  1 identities, authenticated : est. speed mean 57.2 / median 59.4 / trimmed 59.4 km/h; false alarm rate 0.000 / 0.000 / 0.000
+  5 identities                : est. speed mean 48.7 / median 57.4 / trimmed 54.9 km/h; false alarm rate 0.003 / 0.000 / 0.002
+  5 identities, authenticated : est. speed mean 57.3 / median 59.5 / trimmed 59.4 km/h; false alarm rate 0.000 / 0.000 / 0.000
+  10 identities               : est. speed mean 41.3 / median 53.9 / trimmed 43.8 km/h; false alarm rate 0.309 / 0.011 / 0.191
+  10 identities, authenticated: est. speed mean 57.3 / median 59.5 / trimmed 59.4 km/h; false alarm rate 0.000 / 0.000 / 0.000
+  20 identities               : est. speed mean 32.1 / median 25.9 / trimmed 29.6 km/h; false alarm rate 0.997 / 0.573 / 0.991
+  20 identities, authenticated: est. speed mean 57.3 / median 59.5 / trimmed 59.4 km/h; false alarm rate 0.000 / 0.000 / 0.000
+  40 identities               : est. speed mean 23.1 / median 5.0 / trimmed 15.6 km/h; false alarm rate 1.000 / 1.000 / 1.000
+  40 identities, authenticated: est. speed mean 57.3 / median 59.5 / trimmed 59.4 km/h; false alarm rate 0.000 / 0.000 / 0.000
+  median alarm needs fakes to exceed honest reports: about 20 identities
+========================================================================
+Example 15.4  Releasing an origin destination matrix with differential privacy
+  40 zones, 46,041 trips; cells: 9% empty, 45% below 10, 6% at least 100
+  eps=0.1: 1 to 9: median rel. error 100.0%, share >50% 84%; 10 to 99: median rel. error 27.4%, share >50% 32%; 100 or more: median rel. error 4.2%, share >50% 0%; district pairs median 1.06%; small group zone pairs median 100%, district pairs 42.8%
+  eps=0.5: 1 to 9: median rel. error 44.8%, share >50% 47%; 10 to 99: median rel. error 5.4%, share >50% 1%; 100 or more: median rel. error 0.9%, share >50% 0%; district pairs median 0.21%; small group zone pairs median 90%, district pairs 12.9%
+  eps=1.0: 1 to 9: median rel. error 22.1%, share >50% 28%; 10 to 99: median rel. error 2.8%, share >50% 0%; 100 or more: median rel. error 0.5%, share >50% 0%; district pairs median 0.13%; small group zone pairs median 46%, district pairs 6.0%
+  eps=2.0: 1 to 9: median rel. error 12.7%, share >50% 12%; 10 to 99: median rel. error 1.3%, share >50% 0%; 100 or more: median rel. error 0.2%, share >50% 0%; district pairs median 0.07%; small group zone pairs median 21%, district pairs 2.8%
+  expected absolute error per cell = 1/eps: 10, 2, 1, 0.5
+========================================================================
+Example 15.5  Total time spent against the delay of ramp users
+  no control            : TTS 2236 veh h; waiting at the meter 0 veh h; mean ramp wait 0.0 min, maximum 0.0 min; motorway delay per traveller 2.8 min
+  ALINEA, storage 60    : TTS 2134 veh h; waiting at the meter 109 veh h; mean ramp wait 2.3 min, maximum 5.9 min; motorway delay per traveller 2.2 min
+  ALINEA, storage 100   : TTS 2031 veh h; waiting at the meter 170 veh h; mean ramp wait 3.7 min, maximum 9.7 min; motorway delay per traveller 1.7 min
+  ALINEA, storage 150   : TTS 1914 veh h; waiting at the meter 232 veh h; mean ramp wait 5.0 min, maximum 13.9 min; motorway delay per traveller 1.2 min
+  ALINEA, storage 200   : TTS 1826 veh h; waiting at the meter 284 veh h; mean ramp wait 6.1 min, maximum 17.9 min; motorway delay per traveller 0.8 min
+  ALINEA, storage 300   : TTS 1658 veh h; waiting at the meter 323 veh h; mean ramp wait 6.9 min, maximum 23.3 min; motorway delay per traveller 0.1 min
+  ALINEA, storage 450   : TTS 1566 veh h; waiting at the meter 278 veh h; mean ramp wait 6.0 min, maximum 21.6 min; motorway delay per traveller 0.0 min
+  20,016 travellers, of whom ramp users 13.9%; free flow time 1290 veh h
+  ALINEA 450 vs none: total delay 946 -> 276 veh h; waiting at the meter is 101% of remaining delay; ramp user delay 6.0 min vs mainline 0.0 min (no control: both 2.8 min)
+========================================================================
+Example 15.6  A calibrated fare evasion score in two districts
+  single threshold 0.15        district A (base 0.050): threshold 0.150; inspected 10.3%; PPV 0.248; FPR 8.1%; FNR 48.8%
+  single threshold 0.15        district B (base 0.121): threshold 0.150; inspected 30.1%; PPV 0.276; FPR 24.8%; FNR 31.1%
+     total inspections 161,557; evaders caught 43,512
+  equal false positive rates   district A (base 0.050): threshold 0.088; inspected 18.9%; PPV 0.188; FPR 16.1%; FNR 28.7%
+  equal false positive rates   district B (base 0.121): threshold 0.200; inspected 20.9%; PPV 0.321; FPR 16.1%; FNR 44.5%
+     total inspections 159,051; evaders caught 41,005
+  equal inspection rates       district A (base 0.050): threshold 0.081; inspected 20.2%; PPV 0.181; FPR 17.4%; FNR 26.4%
+  equal inspection rates       district B (base 0.121): threshold 0.205; inspected 20.2%; PPV 0.325; FPR 15.5%; FNR 45.7%
+     total inspections 161,558; evaders caught 40,910
+  identity check B: p/(1-p)*(1-PPV)/PPV*(1-FNR) = 0.2480; FPR = 0.2480
+========================================================================
+Case study  Trip planning agent
+  access omissions per step free request: 0.67%
+  audit with no errors to show a rate below 2% at 95%: 149 requests
+  audit with no errors to show a rate below 1% at 95%: 299 requests
+  audit with no errors to show a rate below 0.5% at 95%: 598 requests
+  injected instruction can at most change a proposal; booking and payment need confirmation

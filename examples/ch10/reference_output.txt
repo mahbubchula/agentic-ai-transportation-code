@@ -1,0 +1,62 @@
+Example 10.1  string stability
+  ACC low frequency bound sqrt(2/kp) = 3.16 s
+  ACC smallest string stable time gap 3.16 s
+  CACC delay 0.0 s: smallest string stable time gap 0.01 s
+  CACC delay 0.1 s: smallest string stable time gap 0.57 s
+  CACC delay 0.2 s: smallest string stable time gap 0.81 s
+  CACC delay 0.5 s: smallest string stable time gap 1.32 s
+  h = 0.6: peak |Gamma| ACC 1.167, CACC 1.043
+  h = 1.0: peak |Gamma| ACC 1.111, CACC 1.000
+  h = 1.5: peak |Gamma| ACC 1.062, CACC 1.000
+  speed dip of the leader 2.0 m/s; dip of each follower:
+   ACC  h=1.0: 2.19 2.24 2.26 2.29 2.33 2.39 2.46 2.54
+   ACC  h=3.16: 1.70 1.32 1.13 1.02 0.94 0.89 0.84 0.81
+   CACC h=1.0: 2.12 2.10 2.08 2.06 2.04 2.01 1.98 1.95
+  lane capacity at 25 m/s, human like 1.5 s: 1935 veh/h
+  lane capacity at 25 m/s, ACC at its stable gap: 1022 veh/h
+  lane capacity at 25 m/s, ACC or CACC 1.0 s: 2647 veh/h
+  lane capacity at 25 m/s, CACC at its stable gap: 3065 veh/h
+
+Example 10.2  ring road
+  humans only: mean speed 3.91 m/s, speed std across vehicles 3.49 m/s, min speed 0.00, mean |acc| 0.755
+  1 automated: mean speed 4.60 m/s, speed std 0.08 m/s, min speed 4.31, mean |acc| 0.161
+  2 automated: mean speed 4.60 m/s, speed std 0.06 m/s, min speed 4.28, mean |acc| 0.153
+  4 automated: mean speed 4.60 m/s, speed std 0.05 m/s, min speed 4.35, mean |acc| 0.137
+
+Example 10.3  RSS distance
+  50 km/h, conservative: d_min 22.8 m, time gap 1.65 s, lane capacity 1828 veh/h
+  50 km/h, matched braking: d_min 9.6 m, time gap 0.69 s, lane capacity 3548 veh/h
+  50 km/h, human reaction: d_min 30.8 m, time gap 2.22 s, lane capacity 1417 veh/h
+  50 km/h, two second rule: 27.8 m, capacity 1549 veh/h
+  100 km/h, conservative: d_min 69.4 m, time gap 2.50 s, lane capacity 1353 veh/h
+  100 km/h, matched braking: d_min 18.9 m, time gap 0.68 s, lane capacity 4282 veh/h
+  100 km/h, human reaction: d_min 58.6 m, time gap 2.11 s, lane capacity 1586 veh/h
+  100 km/h, two second rule: 55.6 m, capacity 1665 veh/h
+
+Example 10.4  speed past a parked bus
+  automated, 0.3 s: visible distance 8 m -> max safe speed 29.4 km/h
+  automated, 0.3 s: visible distance 12 m -> max safe speed 37.2 km/h
+  automated, 0.3 s: visible distance 20 m -> max safe speed 49.7 km/h
+  automated, 0.3 s: visible distance 30 m -> max safe speed 62.1 km/h
+  human, 1.5 s: visible distance 8 m -> max safe speed 15.5 km/h
+  human, 1.5 s: visible distance 12 m -> max safe speed 21.6 km/h
+  human, 1.5 s: visible distance 20 m -> max safe speed 32.1 km/h
+  human, 1.5 s: visible distance 30 m -> max safe speed 43.2 km/h
+  zone of 40 m: time at 50 km/h 2.88 s, at safe speed (D=12 m) 3.87 s
+  zone of 40 m: time at 50 km/h 2.88 s, at safe speed (D=30 m) 2.88 s
+
+Example 10.5  learned planner behind a safety filter (50 simulated hours each)
+  unsafe episodes 0 per hour: collisions without filter 0, with filter 0, filter active 21.0 s per hour
+  unsafe episodes 6 per hour: collisions without filter 6, with filter 0, filter active 23.0 s per hour
+  gap overestimated by 0%: collisions 0, filter active 23.0 s per hour
+  gap overestimated by 20%: collisions 0, filter active 28.1 s per hour
+  gap overestimated by 40%: collisions 1, filter active 34.3 s per hour
+  gap overestimated by 60%: collisions 3, filter active 42.9 s per hour
+  filter assumes the lead brakes at most 5 m/s^2 (true up to 8): collisions 0, filter active 0.3 s per hour
+
+Example 10.6  miles to demonstrate safety
+  zero fatalities, 95% confidence below 1.09 per 100M miles: 275 million miles
+  reduction 20%: fatal 5908.4 million miles, serious injury 292.7 million miles, any injury 16.8 million miles
+  reduction 50%: fatal 839.8 million miles, serious injury 41.6 million miles, any injury 2.7 million miles
+  reduction 80%: fatal 274.8 million miles, serious injury 13.6 million miles, any injury 0.8 million miles
+  reduction 90%: fatal 274.8 million miles, serious injury 13.6 million miles, any injury 0.8 million miles

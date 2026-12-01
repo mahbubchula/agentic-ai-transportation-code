@@ -1,0 +1,111 @@
+Example 7.1  merge game
+  pure equilibria (0 Go, 1 Yield): [(0, 1), (1, 0)]
+  mixed equilibrium: P(Go) = 0.2727, expected cost per vehicle 2.727, conflict probability 0.0744, both yield probability 0.5289
+  convention (signal chooses who goes): expected cost per vehicle 1.000, conflict probability 0
+  social optimum per pair: 2.0
+
+Example 7.2  Braess network
+  shortcut False: equilibrium path flows [2000. 2000.    0.], path times [65. 65. inf], average 65.00 min
+  shortcut True: equilibrium path flows [   0.    0. 4000.], path times [85. 85. 80.], average 80.00 min
+  system optimum with shortcut: flow on shortcut path 500, average 64.69 min
+  price of anarchy 1.2367; bound for affine costs 4/3 = 1.3333
+  Pigou network: equilibrium average 1.000, optimum 0.750, ratio 1.3333
+  shortcut raises equilibrium time for demand from 3250 to 6000 vehicles (grid of 250)
+
+Example 7.3  navigation app with stale information
+  equilibrium: route 1 flow 57.14 veh/min, travel time 31.43 min
+  loop gain k = eta * theta * 3.50
+  delay 0 min: stable iff k < 2.0000, i.e. eta*theta < 0.5714
+  delay 1 min: stable iff k < 1.0000, i.e. eta*theta < 0.2857
+  delay 2 min: stable iff k < 0.6180, i.e. eta*theta < 0.1766
+  delay 5 min: stable iff k < 0.2846, i.e. eta*theta < 0.0813
+  aggressive eta 1.0 delay 0 app share 0.1: mean travel time  31.43 min (excess  0.00), app share swing 0.00, k=0.350 stable
+  aggressive eta 1.0 delay 0 app share 0.3: mean travel time  31.43 min (excess  0.00), app share swing 0.00, k=1.050 stable
+  aggressive eta 1.0 delay 0 app share 0.6: mean travel time  33.92 min (excess  2.49), app share swing 0.90, k=2.100 UNSTABLE
+  aggressive eta 1.0 delay 0 app share 1.0: mean travel time  40.00 min (excess  8.57), app share swing 1.00, k=3.500 UNSTABLE
+  aggressive eta 1.0 delay 2 app share 0.1: mean travel time  31.43 min (excess  0.00), app share swing 0.00, k=0.350 stable
+  aggressive eta 1.0 delay 2 app share 0.3: mean travel time  31.91 min (excess  0.48), app share swing 1.00, k=1.050 UNSTABLE
+  aggressive eta 1.0 delay 2 app share 0.6: mean travel time  34.02 min (excess  2.59), app share swing 1.00, k=2.100 UNSTABLE
+  aggressive eta 1.0 delay 2 app share 1.0: mean travel time  40.00 min (excess  8.57), app share swing 1.00, k=3.500 UNSTABLE
+  aggressive eta 1.0 delay 5 app share 0.1: mean travel time  31.46 min (excess  0.03), app share swing 1.00, k=0.350 UNSTABLE
+  aggressive eta 1.0 delay 5 app share 0.3: mean travel time  32.00 min (excess  0.57), app share swing 1.00, k=1.050 UNSTABLE
+  aggressive eta 1.0 delay 5 app share 0.6: mean travel time  34.23 min (excess  2.80), app share swing 1.00, k=2.100 UNSTABLE
+  aggressive eta 1.0 delay 5 app share 1.0: mean travel time  40.00 min (excess  8.57), app share swing 1.00, k=3.500 UNSTABLE
+  damped     eta 0.1 delay 0 app share 0.1: mean travel time  31.43 min (excess  0.00), app share swing 0.00, k=0.035 stable
+  damped     eta 0.1 delay 0 app share 0.3: mean travel time  31.43 min (excess  0.00), app share swing 0.00, k=0.105 stable
+  damped     eta 0.1 delay 0 app share 0.6: mean travel time  31.43 min (excess  0.00), app share swing 0.00, k=0.210 stable
+  damped     eta 0.1 delay 0 app share 1.0: mean travel time  31.43 min (excess  0.00), app share swing 0.00, k=0.350 stable
+  damped     eta 0.1 delay 2 app share 0.1: mean travel time  31.43 min (excess  0.00), app share swing 0.00, k=0.035 stable
+  damped     eta 0.1 delay 2 app share 0.3: mean travel time  31.43 min (excess  0.00), app share swing 0.00, k=0.105 stable
+  damped     eta 0.1 delay 2 app share 0.6: mean travel time  31.43 min (excess  0.00), app share swing 0.00, k=0.210 stable
+  damped     eta 0.1 delay 2 app share 1.0: mean travel time  31.43 min (excess  0.00), app share swing 0.00, k=0.350 stable
+  damped     eta 0.1 delay 5 app share 0.1: mean travel time  31.43 min (excess  0.00), app share swing 0.00, k=0.035 stable
+  damped     eta 0.1 delay 5 app share 0.3: mean travel time  31.43 min (excess  0.00), app share swing 0.00, k=0.105 stable
+  damped     eta 0.1 delay 5 app share 0.6: mean travel time  31.43 min (excess  0.00), app share swing 0.00, k=0.210 stable
+  damped     eta 0.1 delay 5 app share 1.0: mean travel time  36.25 min (excess  4.82), app share swing 1.00, k=0.350 UNSTABLE
+
+Example 7.4  max pressure in a 3 x 3 grid
+  internal link storage 30 vehicles
+   load 0.6 fixed          mean vehicles    60.0  served 0.993  at end    58.0  switches per intersection hour  119.7
+   load 0.6 greedy         mean vehicles    32.5  served 0.996  at end    35.2  switches per intersection hour  143.4
+   load 0.6 maxpressure    mean vehicles    35.0  served 0.996  at end    33.2  switches per intersection hour  207.7
+   load 0.6 greedy_h       mean vehicles    54.7  served 0.993  at end    58.8  switches per intersection hour   44.9
+   load 0.6 maxpressure_h  mean vehicles    58.5  served 0.992  at end    64.5  switches per intersection hour   77.4
+   load 0.8 fixed          mean vehicles   208.9  served 0.993  at end    76.5  switches per intersection hour  119.7
+   load 0.8 greedy         mean vehicles    52.2  served 0.995  at end    51.2  switches per intersection hour  144.0
+   load 0.8 maxpressure    mean vehicles    66.1  served 0.994  at end    60.3  switches per intersection hour  193.1
+   load 0.8 greedy_h       mean vehicles    76.6  served 0.993  at end    77.6  switches per intersection hour   55.8
+   load 0.8 maxpressure_h  mean vehicles    86.4  served 0.993  at end    81.0  switches per intersection hour   95.1
+   load 0.9 fixed          mean vehicles   474.1  served 0.969  at end   374.8  switches per intersection hour  119.7
+   load 0.9 greedy         mean vehicles    77.0  served 0.993  at end    88.3  switches per intersection hour  136.5
+   load 0.9 maxpressure    mean vehicles   114.2  served 0.983  at end   204.4  switches per intersection hour  179.8
+   load 0.9 greedy_h       mean vehicles    93.2  served 0.992  at end   100.0  switches per intersection hour   60.0
+   load 0.9 maxpressure_h  mean vehicles   111.8  served 0.990  at end   118.2  switches per intersection hour   98.3
+   load 1.0 fixed          mean vehicles   825.7  served 0.929  at end   958.7  switches per intersection hour  119.7
+   load 1.0 greedy         mean vehicles   296.1  served 0.948  at end   702.3  switches per intersection hour  128.7
+   load 1.0 maxpressure    mean vehicles   602.1  served 0.844  at end  2116.0  switches per intersection hour  144.2
+   load 1.0 greedy_h       mean vehicles   123.0  served 0.991  at end   122.2  switches per intersection hour   62.5
+   load 1.0 maxpressure_h  mean vehicles   174.5  served 0.986  at end   194.8  switches per intersection hour   99.0
+  internal link storage 12 vehicles
+   load 0.6 fixed          mean vehicles    66.9  served 0.993  at end    58.0  switches per intersection hour  119.7
+   load 0.6 greedy         mean vehicles    32.7  served 0.996  at end    35.1  switches per intersection hour  143.1
+   load 0.6 maxpressure    mean vehicles    36.5  served 0.996  at end    33.5  switches per intersection hour  206.6
+   load 0.6 greedy_h       mean vehicles    59.9  served 0.992  at end    66.5  switches per intersection hour   44.8
+   load 0.6 maxpressure_h  mean vehicles   250.7  served 0.933  at end   553.0  switches per intersection hour   70.8
+   load 0.8 fixed          mean vehicles   430.3  served 0.968  at end   351.6  switches per intersection hour  119.7
+   load 0.8 greedy         mean vehicles   102.0  served 0.988  at end   131.0  switches per intersection hour  138.8
+   load 0.8 maxpressure    mean vehicles  1261.1  served 0.757  at end  2639.9  switches per intersection hour  148.1
+   load 0.8 greedy_h       mean vehicles   820.1  served 0.834  at end  1805.4  switches per intersection hour   40.1
+   load 0.8 maxpressure_h  mean vehicles   629.7  served 0.876  at end  1346.6  switches per intersection hour   76.8
+   load 0.9 fixed          mean vehicles   783.1  served 0.923  at end   946.1  switches per intersection hour  119.7
+   load 0.9 greedy         mean vehicles  1310.1  served 0.753  at end  3021.2  switches per intersection hour  101.9
+   load 0.9 maxpressure    mean vehicles  1884.9  served 0.697  at end  3711.2  switches per intersection hour  138.2
+   load 0.9 greedy_h       mean vehicles  1606.1  served 0.726  at end  3353.8  switches per intersection hour   40.4
+   load 0.9 maxpressure_h  mean vehicles  1815.0  served 0.675  at end  3974.4  switches per intersection hour   61.1
+   load 1.0 fixed          mean vehicles  1312.0  served 0.851  at end  2027.5  switches per intersection hour  119.7
+   load 1.0 greedy         mean vehicles  2215.9  served 0.646  at end  4811.2  switches per intersection hour   98.9
+   load 1.0 maxpressure    mean vehicles  2578.9  served 0.606  at end  5348.6  switches per intersection hour  124.7
+   load 1.0 greedy_h       mean vehicles  2345.0  served 0.644  at end  4829.8  switches per intersection hour   45.2
+   load 1.0 maxpressure_h  mean vehicles  2468.5  served 0.614  at end  5238.3  switches per intersection hour   59.1
+
+Example 7.5  learning in games
+  independent learners: 1000 of 1000 runs end in a convention; mean conflicts in learning 74.0 of 2000 encounters; in the last 500 encounters 4.9
+  Hedge fleets in Braess network: final path flows [0, 0, 4000], average time 80.00 min
+  cooperative fleet using marginal costs: path flows [1750. 1750.  500.], average time 64.69 min
+  cooperative fleet share 0.10: best leader shortcut share 0.000, total path flows [ 200.  200. 3599.], average time 76.69 min
+  cooperative fleet share 0.25: best leader shortcut share 0.000, total path flows [ 500.  500. 2999.], average time 72.50 min
+  cooperative fleet share 0.50: best leader shortcut share 0.000, total path flows [1000. 1000. 2000.], average time 67.50 min
+  cooperative fleet share 0.75: best leader shortcut share 0.000, total path flows [1500. 1500. 1000.], average time 65.00 min
+  cooperative fleet share 1.00: best leader shortcut share 0.125, total path flows [1750. 1750.  500.], average time 64.69 min
+
+Example 7.6  tolls and VCG
+  marginal cost tolls of 22.5 min on s-a and b-t (f/100 at the optimum flow 2250): path flows [1750. 1750.  500.], travel time 64.69 min, average toll 25.31 min, generalized cost 90.00 min
+  toll 10 min on the shortcut: path flows [ 500.  500. 3000.], average time 72.50 min, revenue per user 7.50
+  toll 20 min on the shortcut: path flows [1500. 1500. 1000.], average time 65.00 min, revenue per user 5.00
+  toll 22 min on the shortcut: path flows [1750. 1750.  500.], average time 64.69 min, revenue per user 2.81
+  toll 25 min on the shortcut: path flows [2000. 2000.    0.], average time 65.00 min, revenue per user 0.00
+  toll 30 min on the shortcut: path flows [2000. 2000.    0.], average time 65.00 min, revenue per user 0.00
+  VCG: winners [1, 2, 3], payments [20.0, 20.0, 20.0], welfare 125
+  carrier 3 (value 35) utility by report: [(0, 0.0), (5, 0.0), (10, 0.0), (15, 0.0), (20, 15.0), (25, 15.0), (30, 15.0), (35, 15.0), (40, 15.0), (45, 15.0), (50, 15.0), (55, 15.0), (60, 15.0)]
+  carrier 4 (value 20) overbidding 45: wins True, pays 35, utility -15
+  first come first served attains 0.746 of optimal welfare on average; VCG attains 1.000

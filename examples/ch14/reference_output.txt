@@ -1,0 +1,64 @@
+========================================================================
+Example 14.1  Two simulators pass a volume calibration test
+  day factors: [0.977 1.036 1.    0.989 0.989] | peak merge demand on busiest day 5799
+  simulator A (merge capacity 6000): GEH<5 in 98.3% of 240 comparisons, max GEH 7.10; within 2 sigma band 100%, within 1 sigma 98%
+  simulator B (merge capacity 6600): GEH<5 in 98.3% of 240 comparisons, max GEH 7.10; within 2 sigma band 100%, within 1 sigma 98%
+  Design year (peak mainline 5,250 and ramp 850 veh/h):
+    simulator A: target 58.2 veh/km; predicted TTS no control 2236, ALINEA 1566 veh h; ALINEA tuned on A in true system 1566 veh h (max ramp queue 300, min speed 97 km/h)
+    simulator B: target 64.0 veh/km; predicted TTS no control 1288, ALINEA 1288 veh h; ALINEA tuned on B in true system 2232 veh h (max ramp queue 416, min speed 36 km/h)
+    true system, no control: 2236 veh h, min speed 39 km/h
+    B predicts saving of plan B vs none: -0.0%; B underpredicts true TTS of its plan by 42.3%; plan A saves 30.0% in truth; plan B saves 0.2%
+  congested day (+9%), simulator A: downstream GEH<5 in 100% of intervals, max GEH 0.0; min speed upstream 40 vs observed 40 km/h; 5 min speeds within 10 km/h: 100%
+  congested day (+9%), simulator B: downstream GEH<5 in 50% of intervals, max GEH 16.5; min speed upstream 97 vs observed 40 km/h; 5 min speeds within 10 km/h: 46%
+========================================================================
+Example 14.2  A learned policy evaluated on 5 seeds and on 50 common seeds
+  pool of 1,000 seeds: baseline mean TTS 1952, sd 349 (CV 17.9%)
+    P1 (57.0, 70.0): true improvement -0.59% (sd of paired difference 185, correlation 0.85)
+    P2 (59.0, 70.0): true improvement -5.01% (sd of paired difference 209, correlation 0.83)
+    P3 (58.2, 110.0): true improvement +3.80% (sd of paired difference 163, correlation 0.89)
+    P4 (57.5, 90.0): true improvement +2.21% (sd of paired difference 181, correlation 0.86)
+  over 4000 repeated 5 seed studies: mean reported improvement of the winner 8.0%, its true improvement 1.8%; P(reported >= 5%) 0.64; P(winner is P2, a worse policy) 0.09; sd of reported winner 9.1
+    50 common seeds P1: -1.03% (95% CI -3.78 to +1.73; Bonferroni -4.58 to +2.53)
+    50 common seeds P2: -7.58% (95% CI -11.35 to -3.81; Bonferroni -12.44 to -2.71)
+    50 common seeds P3: +2.94% (95% CI +0.69 to +5.20; Bonferroni +0.03 to +5.86)
+    50 common seeds P4: +1.61% (95% CI -0.80 to +4.03; Bonferroni -1.50 to +4.73)
+  runs to detect 3%: independent streams 558 per policy (1116 runs); common seeds 61 pairs (122 runs), using CV 17.9% and paired sd 8.3%
+  familywise error with 4 tests at 5%: 18.5%
+========================================================================
+Example 14.3  Estimating a rare crash probability
+  exact: cut in 7.130e-06, lead braking 2.212e-06; per encounter P = 4.671e-06 (braking share 24%); 1 crash per 214,088 encounters
+  naive MC with 1e6 encounters: mean crashes 4.54; P(no crash seen) 0.010; relative sd of estimate 0.44; 90% range 1.95e-06 to 8.00e-06
+  IS (good proposal) with 1e4 tests: mean estimate 4.637e-06 (-0.7% vs exact); relative sd across repeats 0.059; mean reported relative SE 0.060
+  IS (bad proposal) with 1e4 tests: mean estimate 3.567e-06 (-23.6% vs exact); relative sd across repeats 0.054; mean reported relative SE 0.054
+  tests for 10% relative error: naive 21,408,711; IS 3,593; acceleration factor 5,958
+  crashes among 2e5 IS tests: 51598; share of crash weight from largest weight 0.001; effective sample size of crash weights 5383
+========================================================================
+Example 14.4  Domain randomization of the merge capacity
+  trained on nominal simulator: target 58.0 veh/km; TTS nominal 1877, true (5,800) 2827 (12.0% above best), cost on nominal 0.0%
+  trained on family, mean TTS: target 59.0 veh/km; TTS nominal 2007, true (5,800) 2838 (12.4% above best), cost on nominal 6.9%
+  trained on family, maximum regret: target 54.5 veh/km; TTS nominal 2177, true (5,800) 2572 (1.9% above best), cost on nominal 16.0%
+  trained on narrow family (5,900 to 6,600), maximum regret: target 57.0 veh/km; TTS nominal 1919, true (5,800) 2695 (6.8% above best), cost on nominal 2.3%
+  best possible on true: target 56.0 TTS 2524; best on nominal 58.0 TTS 1877
+========================================================================
+Example 14.5  Switchback test of a dispatch policy
+  period  10 min: mean -0.085 (theory -0.085), sd 0.048, RMSE 0.220
+  period  20 min: mean -0.115 (theory -0.116), sd 0.065, RMSE 0.196
+  period  30 min: mean -0.139 (theory -0.140), sd 0.080, RMSE 0.180
+  period  60 min: mean -0.189 (theory -0.191), sd 0.109, RMSE 0.156
+  period 120 min: mean -0.239 (theory -0.238), sd 0.153, RMSE 0.164 | burn in: mean -0.287 (theory -0.285), sd 0.157, RMSE 0.158
+  period 240 min: mean -0.268 (theory -0.268), sd 0.206, RMSE 0.209 | burn in: mean -0.295 (theory -0.294), sd 0.213, RMSE 0.213
+  period 480 min: mean -0.282 (theory -0.284), sd 0.285, RMSE 0.286 | burn in: mean -0.296 (theory -0.298), sd 0.297, RMSE 0.297
+  true effect -0.3 min; carryover factor a = 0.7165 per 10 min step; relative bias at 10 min 71.7%, at 60 min 36.4%
+========================================================================
+Example 14.6  Model judge with self preference, corrected by human labels
+  agent A: true pass 0.78; expected judge pass 0.807
+  agent B: true pass 0.80; expected judge pass 0.760
+  one study, agent A: sample true 0.787; judge 0.821; corrected 0.774 (95% CI 0.723 to 0.824)
+  one study, agent B: sample true 0.802; judge 0.772; corrected 0.788 (95% CI 0.751 to 0.825)
+  difference A minus B: judge +0.049; corrected -0.014 (95% CI -0.077 to +0.048)
+  over 4000 repeats: coverage of 95% CI per agent 0.967, of difference 0.969; mean error of difference: judge +0.067, corrected +0.0015; P(judge ranks A above B) 0.994; P(A truly worse on the sample) 0.86; P(corrected CI says A better) 0.009
+========================================================================
+Case study  Field test of ALINEA against no control, one treatment per day
+  day factor sd 4%: TTS no control 2406 (sd 838), ALINEA 2147 (sd 862); effect 10.8%
+  days per arm to detect the effect (power 0.8): unadjusted 170; adjusted for measured demand 20 (residual sd 292)
+  days per arm to detect a further 3% gain over ALINEA with adjustment: 324

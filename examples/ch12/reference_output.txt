@@ -1,0 +1,49 @@
+========================================================================
+Example 12.1  Just in time arrival
+  speed 18 kn: voyage  66.7 h, fuel  166.7 t (100% of full speed)
+  speed 16 kn: voyage  75.0 h, fuel  131.7 t (79% of full speed)
+  speed 15 kn: voyage  80.0 h, fuel  115.7 t (69% of full speed)
+  speed 14 kn: voyage  85.7 h, fuel  100.8 t (60% of full speed)
+  speed 12 kn: voyage 100.0 h, fuel   74.1 t (44% of full speed)
+  Sail fast then wait                target  66.7 h (18.0 kn): fuel  166.7 t, wait  9.49 h, late  0.15 h, cost $  101331 (saving  0.0% vs sail fast)
+  JIT, sigma 0 h                     target  76.0 h (15.8 kn): fuel  128.3 t, wait  0.00 h, late  0.00 h, cost $   76954 (saving 23.6% vs sail fast)
+  JIT, sigma 2 h                     target  76.1 h (15.8 kn): fuel  128.0 t, wait  0.76 h, late  0.83 h, cost $   80196 (saving 20.4% vs sail fast)
+  JIT, sigma 6 h                     target  76.2 h (15.8 kn): fuel  127.7 t, wait  2.31 h, late  2.48 h, cost $   86695 (saving 14.4% vs sail fast)
+  JIT, sigma 12 h                    target  76.3 h (15.7 kn): fuel  127.3 t, wait  4.65 h, late  4.93 h, cost $   96446 (saving  9.7% vs sail fast)
+  JIT aiming at the mean, sigma 6 h  target  76.0 h (15.8 kn): fuel  128.2 t, wait  2.39 h, late  2.39 h, cost $   86701 (saving 14.4% vs sail fast)
+  sigma  2.0: P(B <= T*) = 0.513; Proposition 12.1 fractile = 0.514
+  sigma  6.0: P(B <= T*) = 0.512; Proposition 12.1 fractile = 0.512
+  sigma 12.0: P(B <= T*) = 0.510; Proposition 12.1 fractile = 0.510
+========================================================================
+Example 12.2  Berth plan repair after a late vessel
+  approved plan (first come first served): weighted wait 67 vessel hours; optimum of the original problem 49
+  Keep the plan                  weighted wait    87 | vessels changed 2
+  First come first served        weighted wait    59 | vessels changed 5
+  Optimal repair                 weighted wait    39 | vessels changed 6
+  Optimal repair with stability  weighted wait    41 | vessels changed 2
+========================================================================
+Example 12.3  Truck appointments
+  trucks per day 1460; gate capacity 100 per hour (1600 per day)
+  No appointments                  not booked   0 | mean wait  53.0 min | peak queue   176 trucks | moved from preferred hour  0.0% (mean 0.00 h) | gate idle  8.8%
+  Quota 100 per hour               not booked   0 | mean wait   2.5 min | peak queue    18 trucks | moved from preferred hour 66.4% (mean 0.77 h) | gate idle 17.5%
+  Quota 110 per hour (overbooked)  not booked   0 | mean wait   6.3 min | peak queue    31 trucks | moved from preferred hour 31.5% (mean 0.32 h) | gate idle 17.8%
+  Quota 90 per hour                not booked  20 | mean wait   1.3 min | peak queue    13 trucks | moved from preferred hour 82.6% (mean 1.92 h) | gate idle 18.6%
+========================================================================
+Example 12.4  Ordering trains through a bottleneck
+  Smith ratio p/w: F1 0.2000, IC1 0.0067, R1 0.0267, F2 0.2000, IC2 0.0060, R2 0.0222, R3 0.0333, IC3 0.0075, F3 0.2000
+  First come first served  order F1 IC1 R1 F2 IC2 R2 R3 IC3 F3 | passenger delay   859.0 h | knock on  623.5 h | max delay 30.0 min (train R2)
+  Smith ratio rule         order IC2 IC1 IC3 R2 R1 R3 F1 F2 F3 | passenger delay   394.5 h | knock on  174.3 h | max delay 39.0 min (train F1)
+  Optimal order            order IC2 IC1 IC3 R2 R1 R3 F1 F2 F3 | passenger delay   394.5 h | knock on  174.3 h | max delay 39.0 min (train F1)
+  if every train were waiting at reopening: Smith 437.2 h, optimum 437.2 h
+========================================================================
+Example 12.5  Delivery route: distance, driver preferences and insertions
+  distance optimised route:  31.4 km, zone switches 5
+  zone order route (driver preference):  32.6 km (+3.6%), zone switches 4
+  four same day requests: cheapest insertion  33.3 km (+0.7 km), stops moved more than 4 places 2
+  full re optimisation:  32.6 km (+0.1 km), stops moved more than 4 places 4, zone switches 10
+========================================================================
+Example 12.6  A what if agent over the berth model
+  Solver only            wrong answers  6.9% | wrong plan recommended  5.1% (with a correct looking number 2.0%) | escalated 0.0% | wrong vessel 1.5%, hours read as minutes 2.9%, result misreported 2.5%
+  + unit check           wrong answers  4.0% | wrong plan recommended  3.2% (with a correct looking number 2.0%) | escalated 0.0% | wrong vessel 1.5%, hours read as minutes 0.1%, result misreported 2.5%
+  + diff confirmation    wrong answers  2.9% | wrong plan recommended  0.7% (with a correct looking number 0.4%) | escalated 0.1% | wrong vessel 0.2%, hours read as minutes 0.1%, result misreported 2.5%
+  + result replay        wrong answers  0.4% | wrong plan recommended  0.7% (with a correct looking number 0.4%) | escalated 0.1% | wrong vessel 0.2%, hours read as minutes 0.1%, result misreported 0.1%

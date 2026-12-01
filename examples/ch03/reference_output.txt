@@ -1,0 +1,33 @@
+Example 3.1
+  static Dijkstra (incident time frozen at t=0): path [1, 2, 5, 6, 9], estimate 34 min, true arrival 34 min, nodes expanded 9
+  time dependent A*: path [1, 2, 3, 6, 9], arrival 31 min, nodes expanded 7 (time dependent Dijkstra expands 9)
+  freeway estimate if incident frozen: 37 min
+Example 3.2
+  without pedestrian minimum: g=44.0,31.4,12.6, mu=1.257, x=0.795
+  with g3>=22: g=38.5,27.5,22.0, mu=1.1000, x=0.909
+  marginals ineq [-0.01667 -0.01667 -0.      -0.01667], eq [-0.01667]
+  shadow price of total green (d mu / d s) = 0.01667 per s
+  shadow price of pedestrian minimum (d mu / d g3_min) = -0.01667 per s
+  finite difference: mu(g3min=23)-mu(22) = -0.01667
+  surge y=(0.45, 0.3, 0.1) with x_max=0.95: status 2 (The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None))
+  Farkas certificate: required greens 47.37 + 31.58 + 22.00 = 100.95 > 88
+Example 3.3
+  expected capacity 88; deterministic plan a=88, expected profit 67.42
+  stochastic plan a=80, expected profit RP=73.70; VSS=6.28; WS=88.00; EVPI=14.30
+  critical ratio r/(r+p) = 0.2857
+  robust Gamma=0: a=100, guaranteed profit 100 (if <= 0 cranes fail), expected profit 58.00, nominal profit 100
+  robust Gamma=1: a=80, guaranteed profit 80 (if <= 1 cranes fail), expected profit 73.70, nominal profit 80
+  robust Gamma=2: a=60, guaranteed profit 60 (if <= 2 cranes fail), expected profit 60.00, nominal profit 60
+  price of robustness (nominal profit lost) Gamma=1: 20, Gamma=2: 40
+Example 3.4
+  terminal set: largest safe queue by current rate {5: 4, 6: 12, 7: 19, 8: 25, 9: 30, 10: 34, 11: 37, 12: 39, 13: 40, 14: 40, 15: 40}
+  MPC N=3 without terminal set: infeasible at t=11 (q=30, r=4)
+  MPC N=3 with terminal set: feasible=True, closed loop cost 364.8, max queue 40
+  MPC N=15 without terminal set: feasible=True, cost 326.5, max queue 19
+Example 3.5
+  solver feasibility only: acceptance per attempt 0.910, expected attempts 1.10, residual formulation error 0.231
+  independent checks: acceptance per attempt 0.715, expected attempts 1.40, residual formulation error 0.021
+Example 3.6
+  stop at t*=3.22 min, net benefit 19.1 veh h; at 10 min -0.3; at 1 min 11.7
+  E[max of 5 standard normals] = 1.163; with sigma=10 the chosen plan looks 11.6 veh h better than it is
+  simulation (seed 2027): mean estimated cost of chosen plan 88.4, true cost 100

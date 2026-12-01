@@ -1,0 +1,62 @@
+Example 9.1  value of preventing breakdown
+  breakdown (discharge 5400): peak queue 1200 veh, clears 3.00 h after peak, delay 2400 veh h
+  held at capacity (discharge 6000): peak queue 600 veh, clears 0.60 h after peak, delay 480 veh h
+  delay saved 1920 veh h (80%)
+  capacity drop 0.02: delay 655 veh h, ratio to held at capacity 1.36
+  capacity drop 0.05: delay 1029 veh h, ratio to held at capacity 2.14
+  capacity drop 0.10: delay 2400 veh h, ratio to held at capacity 5.00
+  capacity drop 0.11: delay 2965 veh h, ratio to held at capacity 6.18
+
+Example 9.2  local against coordinated ramp metering
+  no control    total time  3140.2 veh h | breakdown 139.0 min | max ramp queues 1 / 0 veh | storage exceeded by 0 veh
+  local ALINEA  total time  3009.5 veh h | breakdown 129.7 min | max ramp queues 454 / 72 veh | storage exceeded by 0 veh
+  coordinated   total time  2098.7 veh h | breakdown   0.0 min | max ramp queues 430 / 64 veh | storage exceeded by 0 veh
+  saving of local ALINEA: 130.7 veh h (4.2%)
+  saving of coordinated: 1041.5 veh h (33.2%)
+
+Example 9.3  mainstream control with partial compliance
+  three lane capacity 6000 veh/h; four lane capacity 8000 veh/h
+  no control: total time 3637.2 veh h, breakdown 145.0 min
+  fixed limit 5800 veh/h: compliance needed once a queue forms upstream of the boundary 0.909
+  compliance 0.30: fixed limit 3634.1 veh h (breakdown 144.8 min) | feedback 3626.3 veh h (breakdown 144.5 min)
+  compliance 0.40: fixed limit 3634.6 veh h (breakdown 144.8 min) | feedback 3619.1 veh h (breakdown 144.2 min)
+  compliance 0.50: fixed limit 3631.3 veh h (breakdown 144.7 min) | feedback 3608.3 veh h (breakdown 143.7 min)
+  compliance 0.60: fixed limit 3628.3 veh h (breakdown 144.5 min) | feedback 3594.4 veh h (breakdown 143.0 min)
+  compliance 0.70: fixed limit 3625.8 veh h (breakdown 144.3 min) | feedback 2493.3 veh h (breakdown 0.0 min)
+  compliance 0.80: fixed limit 3616.5 veh h (breakdown 143.8 min) | feedback 2506.0 veh h (breakdown 0.0 min)
+  compliance 0.85: fixed limit 3610.8 veh h (breakdown 143.5 min) | feedback 2510.6 veh h (breakdown 0.0 min)
+  compliance 0.90: fixed limit 3521.7 veh h (breakdown 139.5 min) | feedback 2514.4 veh h (breakdown 0.0 min)
+  compliance 0.95: fixed limit 2261.1 veh h (breakdown 0.0 min) | feedback 2517.8 veh h (breakdown 0.0 min)
+  compliance 1.00: fixed limit 2527.0 veh h (breakdown 0.0 min) | feedback 2520.7 veh h (breakdown 0.0 min)
+  feedback compliance threshold with lower limit 3000 veh/h: 0.44
+
+Example 9.4  perimeter control
+  constant inflow 8000: equilibria 2113 (stable) and 7887 (unstable)
+  constant inflow 11000: equilibria 3557 (stable) and 6443 (unstable)
+  no control: total time 62962 veh h, trips completed 28149, peak accumulation 9963, accumulation after 300 min 9963, peak waiting outside 21763
+  gating at 4000: total time 27772 veh h, trips completed 55600, peak accumulation 4000, peak perimeter queue 4153
+  gating at 4500: total time 25019 veh h, trips completed 56530, peak accumulation 4500, peak perimeter queue 3142
+  gating at 5000: total time 24291 veh h, trips completed 56637, peak accumulation 5000, peak perimeter queue 2487
+  gating at 4500: time inside 20182 veh h, waiting at the perimeter 4837 veh h
+
+Example 9.5  incident timeline
+  incident capacity 2160 veh/h, discharge after clearance 5400 veh/h, duration 60 min
+  peak queue 2340 veh, queue clears 156 min after the lane reopens, total delay 4212 veh h
+  marginal delay of one more minute 140.4 veh h
+  agent assisted: duration 49 min, delay 2809 veh h, saving 1403 veh h (33%)
+  demand 4000: delay 2129 veh h; without capacity drop after clearance 1766 veh h
+  demand 4500: delay 4212 veh h; without capacity drop after clearance 2995 veh h
+  demand 5000: delay 11502 veh h; without capacity drop after clearance 5453 veh h
+
+Example 9.6  diversion to a parallel arterial
+  no diversion: freeway delay 4212 veh h
+  existing timing: best diversion 800 veh/h, total 1621 veh h (freeway 1468, arterial queues 0, detour 153)
+     diversion 800: total 1621 veh h (arterial queues 0)
+     diversion 1200: total 1786 veh h (arterial queues 721)
+     diversion 1600: total 2040 veh h (arterial queues 1352)
+  retimed: best diversion 1200 veh/h, total 1066 veh h (freeway 879, arterial queues 0, detour 186)
+     diversion 800: total 1621 veh h (arterial queues 0)
+     diversion 1200: total 1066 veh h (arterial queues 0)
+     diversion 1600: total 1138 veh h (arterial queues 451)
+  advice needed for the retimed optimum at compliance 0.3, 0.5, 0.8: 0.89 of freeway demand, 0.53 of freeway demand, 0.33 of freeway demand
+  uncontrolled diversion of 40% of freeway demand with existing timing: total 2160 veh h (arterial queues 1620)

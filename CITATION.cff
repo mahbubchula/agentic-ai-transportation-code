@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the book and this software."
+title: "Code companion: Agentic AI in Transportation Engineering"
+type: software
+version: "1.0.0"
+date-released: "2026-11-19"
+license: MIT
+repository-code: "https://github.com/mahbubchula/agentic-ai-transportation-code"
+authors:
+  - family-names: Hassan
+    given-names: Mahbub
+    orcid: "https://orcid.org/0009-0006-1956-8159"
+    affiliation: "Chulalongkorn University"
+  - family-names: Islam
+    given-names: Md Kamrul
+    orcid: "https://orcid.org/0000-0001-8329-5366"
+    affiliation: "King Faisal University"
+  - family-names: Choocharukul
+    given-names: Kasem
+    affiliation: "Chulalongkorn University"
+preferred-citation:
+  type: book
+  title: "Agentic AI in Transportation Engineering: Foundations, Methods, and Applications"
+  publisher:
+    name: "Springer Nature"
+  year: 2027
+  authors:
+    - family-names: Hassan
+      given-names: Mahbub
+    - family-names: Islam
+      given-names: Md Kamrul
+    - family-names: Choocharukul
+      given-names: Kasem

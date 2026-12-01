@@ -1,0 +1,41 @@
+Example 4.1
+  states 162; value iteration converged in 355 iterations
+  sup norm gaps: first 17.300, after 10 3.3963, ratio 0.872 (gamma=0.95)
+  optimal discounted cost from empty intersection: 35.635
+  max pressure discounted cost from empty: 37.939 (+6.5%)
+  long run average cost per step: optimal 1.933, max pressure 2.118
+  states where policies differ: 47; examples [(0, 0, 1), (1, 2, 0), (1, 3, 0), (2, 1, 1), (2, 3, 0), (2, 4, 0)]
+  optimal policy in phase 0: smallest minor queue that triggers a switch, by major queue: [(0, 1), (1, 4), (2, None), (3, None), (4, None), (5, None), (6, None), (7, None), (8, None)]
+Example 4.2
+  states 22; DP optimal value from (0, free) = 59.96
+  optimal rate by state (q: free, dense): 0:2/1, 1:2/2, 2:3/3, 3:3/3, 4:3/3, 5:3/3, 6:3/3, 7:3/3, 8:3/3, 9:3/3, 10:3/3
+  fixed rate 1: value 333.76
+  fixed rate 2: value 65.48
+  fixed rate 3: value 98.77
+  seed 1: greedy policy value after 200k steps 59.96; agrees with DP in 59% of states
+  seed 2: greedy policy value after 200k steps 60.11; agrees with DP in 55% of states
+  seed 3: greedy policy value after 200k steps 59.96; agrees with DP in 68% of states
+  seed 4: greedy policy value after 200k steps 60.28; agrees with DP in 59% of states
+  seed 5: greedy policy value after 200k steps 60.14; agrees with DP in 64% of states
+  mean greedy value over seeds: 5k steps 77.85, 50k 60.34, 200k 60.09; optimum 59.96
+Example 4.3
+  major throughput reward: vehicles served 0.600/step of 0.900 arriving; mean queues major 0.60, minor 8.00; P(minor queue full) 1.000; average delay cost 10.10
+  total delay cost: vehicles served 0.900/step of 0.900 arriving; mean queues major 1.12, minor 0.82; P(minor queue full) 0.000; average delay cost 1.93
+  total throughput reward (both approaches): served 0.900/step, minor queue 0.82, cost 1.93
+Example 4.4
+  unconstrained (mainline only): mainline 10.49, queue 323.27
+  iter 0: lambda 0.000, queue 323.27 (avg 323.27), mainline 10.49 (avg 10.49)
+  iter 10: lambda 0.305, queue 32.21 (avg 44.83), mainline 36.59 (avg 41.79)
+  iter 50: lambda 0.168, queue 39.52 (avg 40.65), mainline 35.16 (avg 36.60)
+  iter 100: lambda 0.167, queue 39.52 (avg 40.33), mainline 35.16 (avg 35.85)
+  iter 200: lambda 0.164, queue 39.52 (avg 40.16), mainline 35.16 (avg 35.47)
+  iter 399: lambda 0.160, queue 39.52 (avg 40.08), mainline 35.16 (avg 35.28)
+  exact CMDP optimum (randomized policy, LP): mainline 35.09; Lagrange multiplier 0.158; states with mixed actions 1
+  best deterministic Lagrangian policy meeting the limit: lambda 0.159, mainline 35.16, queue 39.52
+Example 4.5
+  target near (max pressure, eps 0.05): true value 34.03; IS mean 33.96, std across replications 0.95, mean effective sample size 149 of 500
+  target far (optimal policy, eps 0.05): true value 31.20; IS mean 26.29, std across replications 10.12, mean effective sample size 7 of 500
+Example 4.6
+  simulator: predicted average cost 1.933 per step
+  (a) demand 67% higher: policy 3.466, real optimum 3.466, gap 0.0%
+  (b) saturation flow halved: policy 6.248, real optimum 5.429, gap 15.1%; realized cost is 3.2 times the simulator prediction

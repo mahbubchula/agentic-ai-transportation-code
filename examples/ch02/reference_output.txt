@@ -1,0 +1,40 @@
+Example 2.1
+  metering threshold theta = 0.30
+  t=1 obs=N predicted=0.220 posterior=0.047 meter=no
+  t=2 obs=C predicted=0.128 posterior=0.455 meter=yes
+  t=3 obs=C predicted=0.373 posterior=0.771 meter=yes
+  t=4 obs=N predicted=0.563 posterior=0.185 meter=no
+  t=5 obs=C predicted=0.211 posterior=0.603 meter=yes
+  t=6 obs=C predicted=0.462 posterior=0.829 meter=yes
+Proposition 2.3 check (gap equals (1-a-b)^d)
+  d=1: gap=0.6000, (1-a-b)^d=0.6000
+  d=2: gap=0.3600, (1-a-b)^d=0.3600
+  d=3: gap=0.2160, (1-a-b)^d=0.2160
+  d=6: gap=0.0467, (1-a-b)^d=0.0467
+Example 2.2
+  act now: choose D1, expected loss 48.0 veh h
+  P(sim says D1)=0.57, posterior D1 better=0.895
+  P(sim says D2)=0.43, posterior D2 better=0.791
+  expected loss after simulation 18.0 veh h; VOI=30.0 veh h
+  waiting cost 18.0 veh h; net benefit 12.0; break even latency 5.0 min
+Example 2.3
+  unpenalized optimum r0=125 veh; at lam=200 queue would be 75
+  critical penalty weight mu*=0.070
+  mu=0.08: lam=200 -> r=160, queue=40 (limit 40); enforced r=160
+  mu=0.08: lam=230 -> r=165, queue=65 (limit 40); enforced r=190
+  penalty enforces the limit only for lam <= 205
+Example 2.4
+  lam_max=12: maximal robust invariant set [0, 40] (converged in 1)
+  lam_max=17: maximal robust invariant set is empty (after 21 iterations)
+  q=10: admissible r in [3, 15]
+  q=28: admissible r in [3, 15]
+  q=35: admissible r in [7, 15]
+  q=40: admissible r in [12, 15]
+  with lam=17 and r=r_max, a queue of 30 exceeds 40 after 6 min
+Example 2.5
+  naive threshold (review time only) = 0.026: escalations 34.8/h, utilization 0.87, time in system 11.5 min
+  workload aware threshold theta* = 0.0461
+  escalations 30.8/h, utilization 0.77, mean approval time 6.5 min
+  executed wrong proposals 0.21/h; expected cost 81.5 veh h/h
+  system optimal threshold (grid) = 0.0696: cost 72.8 veh h/h, escalations 26.1/h, utilization 0.65, mean approval time 4.3 min, wrong executed 0.48/h
+  naive threshold cost 118.5 veh h/h
