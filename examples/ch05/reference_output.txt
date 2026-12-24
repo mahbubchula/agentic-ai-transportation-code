@@ -15,8 +15,8 @@ Example 5.1  self consistency
   k=25: independent 0.9836   correlated (mixture) 0.8149
   k=41: independent 0.9970   correlated (mixture) 0.8075
   limit as k grows: independent 1.0000, mixture 0.8000
-  pairwise bound exp(-k gap^2 / 2) at k=9: 0.5222  (union over 2 rivals: 1.0443)
-  pairwise bound exp(-k gap^2 / 2) at k=25: 0.1645  (union over 2 rivals: 0.3289)
+  pairwise bound exp(-k gap^2 / 2) at k=9: 0.5222  (sum over both rivals, Proposition 5.2: 0.8767)
+  pairwise bound exp(-k gap^2 / 2) at k=25: 0.1645  (sum over both rivals, Proposition 5.2: 0.2206)
 
 Example 5.2  typed tool calls
   none                   exact: wrong executed 0.1700, escalated 0.00000, attempts 1.000 | simulated: 0.1693, 0.00000, 1.000

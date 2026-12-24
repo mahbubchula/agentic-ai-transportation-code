@@ -96,7 +96,7 @@ def example_5_1():
     gap = p_ind[0] - p_ind[1]
     for k in (9, 25):
         print(f"  pairwise bound exp(-k gap^2 / 2) at k={k}: {math.exp(-k * gap**2 / 2):.4f}"
-              f"  (union over 2 rivals: {2*math.exp(-k * (p_ind[0]-p_ind[1])**2 / 2):.4f})")
+              f"  (sum over both rivals, Proposition 5.2: {sum(math.exp(-k * (p_ind[0] - pj)**2 / 2) for pj in p_ind[1:]):.4f})")
     write_csv("fig05_03_data.csv", ["k", "independent", "correlated_mixture"], rows)
 
 
