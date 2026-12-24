@@ -2,7 +2,7 @@
 
 Python code for the worked examples of the textbook
 
-> Hassan, M., & Islam, M. K. (forthcoming). *Agentic AI in transportation engineering: Foundations, methods, and applications*. Springer Nature.
+> Hassan, M., & Islam, M. K. (2026). *Agentic AI in transportation engineering: Foundations, methods, and applications* [Manuscript in preparation].
 
 ## Contents
 

@@ -18,9 +18,7 @@ authors:
 preferred-citation:
   type: book
   title: "Agentic AI in Transportation Engineering: Foundations, Methods, and Applications"
-  publisher:
-    name: "Springer Nature"
-  year: 2027
+  status: in-preparation
   authors:
     - family-names: Hassan
       given-names: Mahbub
