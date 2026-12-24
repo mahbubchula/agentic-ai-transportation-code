@@ -12,6 +12,7 @@ import os
 import sys
 
 import numpy as np
+from scipy.stats import poisson
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ch14"))
 import ctm  # noqa: E402
@@ -71,23 +72,18 @@ def example_15_1():
 LAM0, LAM1 = 2.0, 4.0   # queue overrides per day in control and after drift
 
 
-def cusum_run(lam, h, rng, n_max=4000, start_shift=None):
+def cusum_arl(lam, h, rng, reps):
+    """Mean run length of the CUSUM from S = 0, by simulating every run until it alarms."""
     k1 = math.log(LAM1 / LAM0); k0 = LAM1 - LAM0
-    s = 0.0
-    for t in range(1, n_max + 1):
-        lam_t = lam if (start_shift is None or t > start_shift) else LAM0
-        x = rng.poisson(lam_t)
-        s = max(0.0, s + x * k1 - k0)
-        if s > h:
-            return t
-    return n_max
-
-
-def shewhart_run(lam, c, rng, n_max=4000):
-    for t in range(1, n_max + 1):
-        if rng.poisson(lam) >= c:
-            return t
-    return n_max
+    s, total, active, t = np.zeros(reps), 0.0, reps, 0
+    while active:
+        t += 1
+        s = np.maximum(0.0, s + rng.poisson(lam, active) * k1 - k0)
+        out = s > h
+        total += t * out.sum()
+        s = s[~out]
+        active = len(s)
+    return total / reps
 
 
 def example_15_2(write=True):
@@ -96,13 +92,13 @@ def example_15_2(write=True):
     rng = np.random.default_rng(152)
     rows = []
     for h in (2.0, 3.0, 4.0, 5.0, 6.0):
-        arl0 = np.mean([cusum_run(LAM0, h, rng) for _ in range(1500)])
-        arl1 = np.mean([cusum_run(LAM1, h, rng) for _ in range(3000)])
+        arl0 = cusum_arl(LAM0, h, rng, 40000)
+        arl1 = cusum_arl(LAM1, h, rng, 40000)
         rows.append(["cusum", h, arl0, arl1])
         print(f"  CUSUM h={h}: mean days to false alarm {arl0:.0f}; mean days to detect doubling {arl1:.1f}")
     for c in (6, 7, 8, 9):
-        arl0 = np.mean([shewhart_run(LAM0, c, rng) for _ in range(1500)])
-        arl1 = np.mean([shewhart_run(LAM1, c, rng) for _ in range(3000)])
+        arl0 = 1 / poisson.sf(c - 1, LAM0)      # exact: geometric run length
+        arl1 = 1 / poisson.sf(c - 1, LAM1)
         rows.append(["shewhart", c, arl0, arl1])
         print(f"  daily limit (alarm if >= {c}): mean days to false alarm {arl0:.0f}; to detect {arl1:.1f}")
     # one illustrative path: shift after day 60

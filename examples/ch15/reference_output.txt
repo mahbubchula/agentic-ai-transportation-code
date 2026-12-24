@@ -11,15 +11,15 @@ Example 15.1  Doubt in the claim that spillback stays below its target
   change: corridor widening      -> evidence to redo: calibration, rare_event
 ========================================================================
 Example 15.2  CUSUM monitor of daily queue overrides
-  CUSUM h=2.0: mean days to false alarm 36; mean days to detect doubling 3.2
-  CUSUM h=3.0: mean days to false alarm 117; mean days to detect doubling 4.7
-  CUSUM h=4.0: mean days to false alarm 343; mean days to detect doubling 6.1
-  CUSUM h=5.0: mean days to false alarm 814; mean days to detect doubling 7.1
-  CUSUM h=6.0: mean days to false alarm 2034; mean days to detect doubling 8.6
-  daily limit (alarm if >= 6): mean days to false alarm 58; to detect 4.7
-  daily limit (alarm if >= 7): mean days to false alarm 219; to detect 9.0
-  daily limit (alarm if >= 8): mean days to false alarm 876; to detect 19.6
-  daily limit (alarm if >= 9): mean days to false alarm 2641; to detect 46.5
+  CUSUM h=2.0: mean days to false alarm 37; mean days to detect doubling 3.3
+  CUSUM h=3.0: mean days to false alarm 113; mean days to detect doubling 4.6
+  CUSUM h=4.0: mean days to false alarm 354; mean days to detect doubling 6.0
+  CUSUM h=5.0: mean days to false alarm 856; mean days to detect doubling 7.0
+  CUSUM h=6.0: mean days to false alarm 2558; mean days to detect doubling 8.5
+  daily limit (alarm if >= 6): mean days to false alarm 60; to detect 4.7
+  daily limit (alarm if >= 7): mean days to false alarm 221; to detect 9.0
+  daily limit (alarm if >= 8): mean days to false alarm 912; to detect 19.6
+  daily limit (alarm if >= 9): mean days to false alarm 4211; to detect 46.8
   illustrative path (shift after day 60, h=4): first alarm on day 64
 ========================================================================
 Example 15.3  Speed estimation from probe reports under a Sybil attack
