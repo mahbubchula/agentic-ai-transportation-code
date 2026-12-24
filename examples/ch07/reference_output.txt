@@ -11,6 +11,7 @@ Example 7.2  Braess network
   price of anarchy 1.2367; bound for affine costs 4/3 = 1.3333
   Pigou network: equilibrium average 1.000, optimum 0.750, ratio 1.3333
   shortcut raises equilibrium time for demand from 3250 to 6000 vehicles (grid of 250)
+  closed form: times are equal at D = 3000, the loss peaks at D = 4500 with 22.5 min, and the shortcut is unused from D = 9000
 
 Example 7.3  navigation app with stale information
   equilibrium: route 1 flow 57.14 veh/min, travel time 31.43 min
@@ -98,7 +99,7 @@ Example 7.5  learning in games
   cooperative fleet share 0.75: best leader shortcut share 0.000, total path flows [1500. 1500. 1000.], average time 65.00 min
   cooperative fleet share 1.00: best leader shortcut share 0.125, total path flows [1750. 1750.  500.], average time 64.69 min
 
-Example 7.6  tolls and VCG
+Examples 7.6 and 7.7  tolls and VCG
   marginal cost tolls of 22.5 min on s-a and b-t (f/100 at the optimum flow 2250): path flows [1750. 1750.  500.], travel time 64.69 min, average toll 25.31 min, generalized cost 90.00 min
   toll 10 min on the shortcut: path flows [ 500.  500. 3000.], average time 72.50 min, revenue per user 7.50
   toll 20 min on the shortcut: path flows [1500. 1500. 1000.], average time 65.00 min, revenue per user 5.00

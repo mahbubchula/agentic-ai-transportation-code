@@ -1,4 +1,4 @@
-"""Chapter 7 worked examples: reproduces every number printed in Examples 7.1 to 7.6.
+"""Chapter 7 worked examples: reproduces every number printed in Examples 7.1 to 7.7.
 
 Run:  python3 worked_examples.py
 Requires numpy only. Writes CSV data for the data figures of Chapter 7.
@@ -125,6 +125,9 @@ def example_7_2():
     write_csv("fig07_02_data.csv", ["demand_veh", "avg_time_without_shortcut", "avg_time_with_shortcut"], rows)
     lo = [r for r in rows if r[2] > r[1] + 0.01]
     print(f"  shortcut raises equilibrium time for demand from {lo[0][0]} to {lo[-1][0]} vehicles (grid of 250)")
+    # closed form: with the shortcut the time is D/50 up to D = 4500, then 90 min until D/200 + 45 = 90
+    print(f"  closed form: times are equal at D = {45/(1/50-1/200):.0f}, the loss peaks at D = 4500 with "
+          f"{4500/50-(4500/200+45):.1f} min, and the shortcut is unused from D = {(90-45)*200}")
 
 
 # ===========================================================================
@@ -388,7 +391,7 @@ def example_7_5():
 
 
 # ===========================================================================
-# Example 7.6  Tolls and an auction for curb slots
+# Examples 7.6 and 7.7  Tolls and an auction for curb slots
 # ===========================================================================
 def vcg_unit(values, k):
     """k identical slots, unit demand; returns winners and VCG payments"""
@@ -399,7 +402,7 @@ def vcg_unit(values, k):
 
 
 def example_7_6():
-    print("\nExample 7.6  tolls and VCG")
+    print("\nExamples 7.6 and 7.7  tolls and VCG")
     # marginal cost tolls: toll on each variable link equal to f/100 at the optimum (2000 -> 20 min)
     h = wardrop_braess(True, link_tolls=(22.5, 22.5))
     f_sa, f_bt = braess_flows(h)
