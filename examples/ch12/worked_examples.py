@@ -209,16 +209,21 @@ def example_12_3(seed=3, reps=50):
     print("Example 12.3  Truck appointments")
     total = sum(PREF.values())
     print(f"  trucks per day {total}; gate capacity {GATE:.0f} per hour ({GATE*len(HOURS):.0f} per day)")
+    q, peak = 0.0, (0.0, 0)
+    for h in HOURS:
+        q = max(0.0, q + PREF[h] - GATE)
+        peak = max(peak, (q, h + 1))
+    print(f"  hourly counts alone: peak queue {peak[0]:.0f} trucks at {peak[1]} h")
     rng = np.random.default_rng(seed)
     rows = []
     cases = [("No appointments", None), ("Quota 100 per hour", 100), ("Quota 110 per hour (overbooked)", 110),
-             ("Quota 90 per hour", 90)]
+             ("Quota 90 per hour", 90), ("No appointments, 10% fewer trucks", None)]
     for label, quota in cases:
         waits, peaks, idle, served_all, qprofile = [], [], [], [], np.zeros(len(HOURS) * 60)
         if quota is None:
             rate = {h: PREF[h] for h in HOURS}
             disp = [0] * total
-            show = 1.0
+            show = 1 - NOSHOW if "fewer" in label else 1.0
         else:
             rate, disp = appointments(quota)
             show = 1 - NOSHOW
@@ -231,10 +236,11 @@ def example_12_3(seed=3, reps=50):
             served_all.append(served)
             idle.append(1 - served / (GATE * len(HOURS)))
         not_booked = total - sum(rate.values()) if quota is not None else 0
-        print(f"  {label:32s} not booked {not_booked:3d} | mean wait {np.mean(waits):5.1f} min | peak queue {np.mean(peaks):5.0f} trucks | "
+        print(f"  {label:34s} not booked {not_booked:3d} | mean wait {np.mean(waits):5.1f} min | peak queue {np.mean(peaks):5.0f} trucks | "
               f"moved from preferred hour {np.mean([d > 0 for d in disp]):5.1%} (mean {np.mean(disp):4.2f} h) | "
               f"gate idle {np.mean(idle):5.1%}")
-        rows.append((label, qprofile))
+        if "fewer" not in label:
+            rows.append((label, qprofile))
     write_csv("fig12_05_data.csv", ["minute_from_6h"] + [r[0] for r in rows],
               [[m] + [round(float(r[1][m]), 2) for r in rows] for m in range(0, len(HOURS) * 60, 5)])
 
@@ -341,22 +347,65 @@ def route_len(route, D):
     return float(sum(D[route[k], route[k + 1]] for k in range(len(route) - 1)))
 
 
-def two_opt(route, D, fixed_blocks=None):
-    """2-opt on a closed route (route[0] = route[-1] = depot). With fixed_blocks, only moves inside a block."""
-    best = route[:]
+def local_search(route, D):
+    """2-opt and or-opt (moving up to three stops) on a closed route that starts and ends at the depot."""
+    r, n = route[:], len(route)
     improved = True
     while improved:
         improved = False
-        for i in range(1, len(best) - 2):
-            for j in range(i + 1, len(best) - 1):
-                if fixed_blocks is not None and fixed_blocks[best[i]] != fixed_blocks[best[j]]:
-                    continue
-                if fixed_blocks is not None and any(fixed_blocks[best[k]] != fixed_blocks[best[i]] for k in range(i, j + 1)):
-                    continue
-                new = best[:i] + best[i:j + 1][::-1] + best[j + 1:]
-                if route_len(new, D) < route_len(best, D) - 1e-9:
-                    best, improved = new, True
+        for i in range(1, n - 2):
+            for j in range(i + 1, n - 1):
+                if D[r[i - 1], r[j]] + D[r[i], r[j + 1]] < D[r[i - 1], r[i]] + D[r[j], r[j + 1]] - 1e-9:
+                    r[i:j + 1] = r[i:j + 1][::-1]
+                    improved = True
+        for length in (1, 2, 3):
+            for i in range(1, n - length):
+                seg = r[i:i + length]
+                rest = r[:i] + r[i + length:]
+                gain = D[r[i - 1], seg[0]] + D[seg[-1], r[i + length]] - D[r[i - 1], r[i + length]]
+                best = (1e-9, None)
+                for k in range(len(rest) - 1):
+                    for sg in (seg, seg[::-1]):
+                        g = gain - (D[rest[k], sg[0]] + D[sg[-1], rest[k + 1]] - D[rest[k], rest[k + 1]])
+                        if g > best[0]:
+                            best = (g, rest[:k + 1] + sg + rest[k + 1:])
+                if best[1] is not None:
+                    r, improved = best[1], True
+    return r
+
+
+def shortest_route(nodes, D, kicks=400, seed=5):
+    """Iterated local search from a nearest neighbour route, with double bridge kicks."""
+    rng = np.random.default_rng(seed)
+    best = local_search(nearest_neighbour(nodes, D), D)
+    for _ in range(kicks):
+        a, b, c = sorted(rng.choice(np.arange(1, len(best) - 1), 3, replace=False))
+        cand = local_search(best[:a] + best[b:c] + best[a:b] + best[c:], D)
+        if route_len(cand, D) < route_len(best, D) - 1e-9:
+            best = cand
     return best
+
+
+def zone_order_route(order, zone_of, D):
+    """Shortest route that finishes each zone before the next, exact by dynamic programming."""
+    states = {0: (0.0, [0])}
+    for z in order:
+        mem = [i for i in range(1, len(zone_of)) if zone_of[i] == z]
+        layer = {}
+        for j in mem:
+            layer[(1 << mem.index(j), j)] = min(((c + D[e, j], path + [j]) for e, (c, path) in states.items()),
+                                                key=lambda x: x[0])
+        for _ in range(len(mem) - 1):
+            nxt = {}
+            for (mask, e), (c, path) in layer.items():
+                for q, j in enumerate(mem):
+                    if not mask >> q & 1:
+                        key, val = (mask | 1 << q, j), c + D[e, j]
+                        if key not in nxt or val < nxt[key][0]:
+                            nxt[key] = (val, path + [j])
+            layer = nxt
+        states = {e: v for (_, e), v in layer.items()}
+    return min(((c + D[e, 0], path + [0]) for e, (c, path) in states.items()), key=lambda x: x[0])[1]
 
 
 def nearest_neighbour(nodes, D, start=0):
@@ -366,6 +415,16 @@ def nearest_neighbour(nodes, D, start=0):
         route.append(nxt)
         left.remove(nxt)
     return route + [start]
+
+
+def stops_moved(before, after, places=4):
+    """Stops of the old route that move by more than a number of places, in the better driving direction."""
+    pos = {s: i for i, s in enumerate(before[1:-1])}
+    counts = []
+    for r in (after, after[::-1]):
+        seq = [s for s in r[1:-1]]
+        counts.append(sum(1 for i, s in enumerate(seq) if s in pos and abs(i - pos[s]) > places))
+    return min(counts)
 
 
 def zone_switches(route, zone_of):
@@ -383,43 +442,30 @@ def example_12_5():
     D = dmat(allP)
     n = len(P)
     stops = list(range(1, n + 1))
-    dist_route = two_opt(nearest_neighbour(stops, D), D)
+    dist_route = shortest_route(stops, D)
     # driver preference: visit zones in the learned order, finishing each zone before the next
-    order = [4, 0, 1, 2, 3]
-    pref = [0]
-    for z in order:
-        members = [i for i in stops if zone_of[i] == z]
-        cur = pref[-1]
-        seq = []
-        left = set(members)
-        while left:
-            nxt = min(left, key=lambda j: D[cur, j])
-            seq.append(nxt)
-            left.remove(nxt)
-            cur = nxt
-        pref += seq
-    pref = two_opt(pref + [0], D, fixed_blocks={i: zone_of[i] for i in range(len(allP))})
+    pref = zone_order_route([4, 0, 1, 2, 3], zone_of, D)
     L1, L2 = route_len(dist_route, D), route_len(pref, D)
-    print(f"  distance optimised route: {L1:5.1f} km, zone switches {zone_switches(dist_route, zone_of)}")
+    print(f"  shortest route found: {L1:5.1f} km, zone switches {zone_switches(dist_route, zone_of)}")
     print(f"  zone order route (driver preference): {L2:5.1f} km ({L2/L1-1:+.1%}), zone switches {zone_switches(pref, zone_of)}")
     # same day insertions into the preference route
     rng = np.random.default_rng(21)
     new = np.clip(rng.uniform(0.5, 5.5, (4, 2)), 0.1, 5.9)
     P2 = np.vstack([allP, new])
     D2 = dmat(P2)
-    zone2 = np.concatenate([zone_of, [-2] * 4])
     ins = pref[:]
     for k in range(len(allP), len(P2)):
         best = min(range(1, len(ins)), key=lambda pos: D2[ins[pos - 1], k] + D2[k, ins[pos]] - D2[ins[pos - 1], ins[pos]])
         ins = ins[:best] + [k] + ins[best:]
-    reopt = two_opt(nearest_neighbour(list(range(1, len(P2))), D2), D2)
-    pos_before = {s: i for i, s in enumerate(pref)}
-    moved_ins = sum(1 for i, s in enumerate(ins) if s in pos_before and abs(ins.index(s) - pos_before[s]) > 4)
-    moved_re = sum(1 for s in pref[1:-1] if abs(reopt.index(s) - pos_before[s]) > 4)
+    reopt = shortest_route(list(range(1, len(P2))), D2)
+    moved_ins, moved_re = stops_moved(pref, ins), stops_moved(pref, reopt)
     print(f"  four same day requests: cheapest insertion {route_len(ins, D2):5.1f} km "
           f"(+{route_len(ins, D2)-L2:.1f} km), stops moved more than 4 places {moved_ins}")
-    print(f"  full re optimisation: {route_len(reopt, D2):5.1f} km (+{route_len(reopt, D2)-L2:.1f} km), "
-          f"stops moved more than 4 places {moved_re}, zone switches {zone_switches(reopt, np.concatenate([zone_of, [-2]*4]))}")
+    print(f"  full re optimization: {route_len(reopt, D2):5.1f} km ({route_len(reopt, D2)-L2:+.1f} km), "
+          f"stops moved more than 4 places {moved_re}")
+    own = lambda rt: [i for i in rt if i < len(allP)]
+    print(f"  zone switches among the original stops: insertion {zone_switches(own(ins), zone_of)}, "
+          f"full re optimization {zone_switches(own(reopt), zone_of)}")
     rows = []
     for label, rt, PP in (("Distance", dist_route, allP), ("Zone order", pref, allP)):
         for k, s in enumerate(rt):
