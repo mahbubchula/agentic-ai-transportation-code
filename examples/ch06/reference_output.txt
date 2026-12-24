@@ -12,6 +12,10 @@ Example 6.2  Kalman fusion of loop and probe speeds
   probes only            RMSE  5.37 km/h   during incident  6.13   detection lag of drop below 60 km/h  1.1 min
   fused                  RMSE  5.80 km/h   during incident  5.86   detection lag of drop below 60 km/h  0.9 min
   fused, bias estimated  RMSE  3.06 km/h   during incident  3.13   detection lag of drop below 60 km/h  0.4 min
+  loop only              mean error  6.01 km/h   mean squared error 46.1   of which bias squared 36.1, variance 10.0
+  probes only            mean error -0.02 km/h   mean squared error 28.9   of which bias squared  0.0, variance 28.9
+  fused                  mean error  4.97 km/h   mean squared error 33.7   of which bias squared 24.7, variance  9.0
+  fused, bias estimated  mean error -0.02 km/h   mean squared error  9.4   of which bias squared  0.0, variance  9.4
   static fusion of one loop reading and two probes: weight on loop 0.818, fused sd 3.62 km/h, bias passed through 4.91 km/h
 
 Example 6.3  CTM and ensemble Kalman filter
@@ -28,6 +32,7 @@ Example 6.4  incident clearance forecasts
   before shift coverage of nominal 90%: Gaussian 0.928 (heavy 0.783, other 0.964); conformal 0.902 (heavy 0.732, other 0.945)
   after shift  coverage of nominal 90%: Gaussian 0.891 (heavy 0.604, other 0.963); conformal 0.865 (heavy 0.552, other 0.943)
   stream: fixed conformal coverage before 0.899, after 0.864; adaptive before 0.899, after 0.901, last 1500 after shift 0.901
+  stream: rolling window without level update before 0.900, after 0.897
   decision with median forecast : mean arrival 32.73 min, regret vs oracle 4.43 min, stays 0.617
   decision with mean forecast   : mean arrival 32.09 min, regret vs oracle 3.78 min, stays 0.471
   decision with always divert   : mean arrival 34.00 min, regret vs oracle 5.69 min, stays 0.000
@@ -41,6 +46,9 @@ Example 6.5  sensor fault detection
   CUSUM h=8       false alarms per day   1.90  mean detection delay   34.6 min (bias at detection 0.69 sigma)
   CUSUM h=12      false alarms per day   0.22  mean detection delay   42.2 min (bias at detection 0.84 sigma)
   figure trace: drift starts at minute 300, CUSUM h=8 alarms at minute 328
+  two sided CUSUM h=4: false alarms per day 37.27  mean detection delay 20.4 min
+  two sided CUSUM h=8: false alarms per day  3.87  mean detection delay 33.9 min
+  two sided CUSUM h=12: false alarms per day  0.52  mean detection delay 42.3 min
 
 Example 6.6  age of information and cooperative perception
   stopping distance at 50 km/h with 0.5 s reaction and 6 m/s2: 23.0 m

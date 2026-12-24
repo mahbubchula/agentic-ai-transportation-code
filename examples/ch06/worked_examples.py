@@ -134,6 +134,8 @@ def example_6_2():
     rmse = {n: [] for n in names}
     rmse_inc = {n: [] for n in names}
     lag = {n: [] for n in names}
+    err_mean = {n: [] for n in names}
+    err_ms = {n: [] for n in names}
     bias_loop = 6.0
     keep = None
     for rep in range(reps):
@@ -147,6 +149,7 @@ def example_6_2():
             e = est - v
             rmse[n].append(np.sqrt(np.mean(e[10:] ** 2)))
             rmse_inc[n].append(np.sqrt(np.mean(e[112:185] ** 2)))
+            err_mean[n].append(np.mean(e[10:])); err_ms[n].append(np.mean(e[10:] ** 2))
             below = np.where(est[100:] < 60.0)[0]
             lag[n].append(100 + below[0] - np.where(v[100:] < 60.0)[0][0] - 100 if len(below) else np.nan)
         if rep == 0:
@@ -154,6 +157,10 @@ def example_6_2():
     for n in names:
         print(f"  {n:22s} RMSE {np.mean(rmse[n]):5.2f} km/h   during incident {np.mean(rmse_inc[n]):5.2f}   "
               f"detection lag of drop below 60 km/h {np.nanmean(lag[n]):4.1f} min")
+    for n in names:
+        b, m = np.mean(err_mean[n]), np.mean(err_ms[n])
+        print(f"  {n:22s} mean error {b:5.2f} km/h   mean squared error {m:4.1f}   of which bias squared {b*b:4.1f}, "
+              f"variance {m-b*b:4.1f}")
     # steady state variance for constant speed (random walk q) check of fusion weights
     rl, rp = 16.0, 144.0 / 2
     w = (1 / rl) / (1 / rl + 1 / rp)
@@ -407,6 +414,14 @@ def example_6_4():
     print(f"  stream: fixed conformal coverage before {cov_fix[:3000].mean():.3f}, after {cov_fix[3000:].mean():.3f}; "
           f"adaptive before {cov_aci[:3000].mean():.3f}, after {cov_aci[3000:].mean():.3f}, "
           f"last 1500 after shift {cov_aci[4500:].mean():.3f}")
+    # rolling recalibration window alone, with the level held at alpha
+    window, cov_roll = list(scal[-500:]), []
+    for t in range(len(y)):
+        w = np.sort(window)
+        cov_roll.append(1 if sc_stream[t] <= w[int(math.ceil((len(w) + 1) * (1 - alpha))) - 1] else 0)
+        window.append(sc_stream[t]); window = window[-500:]
+    print(f"  stream: rolling window without level update before {np.mean(cov_roll[:3000]):.3f}, "
+          f"after {np.mean(cov_roll[3000:]):.3f}")
     rows = []
     for t in range(250, 6000, 50):
         rows.append([t, round(cov_fix[t - 250:t].mean(), 4), round(cov_aci[t - 250:t].mean(), 4)])
@@ -488,6 +503,23 @@ def example_6_5():
               [[t, round(r[t], 3), round(trace[t], 3)] for t in range(600)])
     a = cusum_alarm(r, k, 8.0)
     print(f"  figure trace: drift starts at minute 300, CUSUM h=8 alarms at minute {a}")
+    # two sided CUSUM, as in Algorithm 6.3 (upward and downward statistics)
+    rng2 = np.random.default_rng(650)
+    n_days, n_faults = 2000, 5000
+    for h in (4.0, 8.0, 12.0):
+        gp, gm, fa = np.zeros(n_days), np.zeros(n_days), 0
+        for _ in range(day):
+            z = rng2.normal(0, 1, n_days)
+            gp, gm = np.maximum(0, gp + z - k), np.maximum(0, gm - z - k)
+            al = (gp > h) | (gm > h)
+            fa += al.sum(); gp[al] = 0.0; gm[al] = 0.0
+        gp, gm, first = np.zeros(n_faults), np.zeros(n_faults), np.full(n_faults, -1)
+        for t in range(400):
+            z = rng2.normal(0, 1, n_faults) + 0.02 * t
+            gp, gm = np.maximum(0, gp + z - k), np.maximum(0, gm - z - k)
+            first[((gp > h) | (gm > h)) & (first < 0)] = t
+        print(f"  two sided CUSUM h={h:.0f}: false alarms per day {fa/n_days:5.2f}  "
+              f"mean detection delay {first.mean():.1f} min")
 
 
 # ===========================================================================
