@@ -15,9 +15,6 @@ authors:
     given-names: Md Kamrul
     orcid: "https://orcid.org/0000-0001-8329-5366"
     affiliation: "King Faisal University"
-  - family-names: Choocharukul
-    given-names: Kasem
-    affiliation: "Chulalongkorn University"
 preferred-citation:
   type: book
   title: "Agentic AI in Transportation Engineering: Foundations, Methods, and Applications"
@@ -29,5 +26,3 @@ preferred-citation:
       given-names: Mahbub
     - family-names: Islam
       given-names: Md Kamrul
-    - family-names: Choocharukul
-      given-names: Kasem
