@@ -13,6 +13,10 @@ Example 9.2  local against coordinated ramp metering
   coordinated   total time  2098.7 veh h | breakdown   0.0 min | max ramp queues 430 / 64 veh | storage exceeded by 0 veh
   saving of local ALINEA: 130.7 veh h (4.2%)
   saving of coordinated: 1041.5 veh h (33.2%)
+  coordinated rule with gain 70: total time 2098.7 veh h, breakdown 0.0 min
+  coordinated rule with gain 80: total time 2098.6 veh h, breakdown 0.0 min
+  coordinated rule with gain 90: total time 2174.8 veh h, breakdown 41.7 min
+  coordinated rule with gain 100: total time 2451.5 veh h, breakdown 83.5 min
 
 Example 9.3  mainstream control with partial compliance
   three lane capacity 6000 veh/h; four lane capacity 8000 veh/h
@@ -29,6 +33,9 @@ Example 9.3  mainstream control with partial compliance
   compliance 0.95: fixed limit 2261.1 veh h (breakdown 0.0 min) | feedback 2517.8 veh h (breakdown 0.0 min)
   compliance 1.00: fixed limit 2527.0 veh h (breakdown 0.0 min) | feedback 2520.7 veh h (breakdown 0.0 min)
   feedback compliance threshold with lower limit 3000 veh/h: 0.44
+  feedback gain 1.0: breakdown minutes by compliance 0.45: 144, 0.50: 144, 0.60: 143, 0.70: 0, 0.80: 0, 0.90: 0, 1.00: 0
+  feedback gain 2.0: breakdown minutes by compliance 0.45: 0, 0.50: 0, 0.60: 0, 0.70: 0, 0.80: 0, 0.90: 0, 1.00: 0
+  feedback gain 3.0: breakdown minutes by compliance 0.45: 0, 0.50: 0, 0.60: 0, 0.70: 121, 0.80: 140, 0.90: 0, 1.00: 0
 
 Example 9.4  perimeter control
   constant inflow 8000: equilibria 2113 (stable) and 7887 (unstable)

@@ -23,7 +23,7 @@ def write_csv(name, header, rows):
 # ===========================================================================
 # Common parameters
 # ===========================================================================
-CAP_DROP = 0.10        # queue discharge 10% below capacity (PUBLISHED: Cassidy & Bertini, 1999; range 2 to 11%, Zhang & Levinson, 2004)
+CAP_DROP = 0.10        # queue discharge 10% below capacity (PUBLISHED: Cassidy & Bertini, 1999; range 2 to 11% at 27 bottlenecks in the Twin Cities, Zhang & Levinson, 2004)
 Q3 = 6000.0            # capacity of a three lane motorway section, veh/h (ILLUSTRATIVE, 2000 veh/h/lane)
 INC_FACTOR = 0.36      # remaining capacity factor with one of three lanes blocked (PUBLISHED: Knoop et al., 2009)
 
@@ -259,6 +259,13 @@ def example_9_2():
     base = res["no control"]["tts"]
     for k in ("local ALINEA", "coordinated"):
         print(f"  saving of {k}: {base-res[k]['tts']:.1f} veh h ({100*(base-res[k]['tts'])/base:.1f}%)")
+    global K_R
+    saved = K_R
+    for gain in (70.0, 80.0, 90.0, 100.0):
+        K_R = gain
+        g = corridor().run(MAIN, RAMP, make_coordinated(), 180)
+        print(f"  coordinated rule with gain {gain:.0f}: total time {g['tts']:.1f} veh h, breakdown {g['broken_min']:.1f} min")
+    K_R = saved
     rows = []
     for a, b, c in zip(res["no control"]["log"], res["local ALINEA"]["log"], res["coordinated"]["log"]):
         rows.append([a[0], a[1], b[1], c[1], b[4], b[5], c[4], c[5]])
@@ -371,6 +378,15 @@ def example_9_3():
     write_csv("fig09_04_data.csv", ["compliance", "tts_no_control", "tts_fixed_limit", "tts_feedback",
                                     "breakdown_min_fixed", "breakdown_min_feedback"], rows)
     print(f"  feedback compliance threshold with lower limit 3000 veh/h: {(Q_UP-Q_SET)/(Q_UP-3000):.2f}")
+    global K_F
+    saved = K_F
+    for gain in (1.0, 2.0, 3.0):
+        K_F = gain
+        out = [(c, run_two_points(lane_drop_road(), make_feedback_limit(c))["broken_min"])
+               for c in (0.45, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0)]
+        print(f"  feedback gain {gain:.1f}: breakdown minutes by compliance "
+              + ", ".join(f"{c:.2f}: {b:.0f}" for c, b in out))
+    K_F = saved
 
 
 # ===========================================================================
