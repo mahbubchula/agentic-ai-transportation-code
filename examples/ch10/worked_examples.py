@@ -1,7 +1,7 @@
 """Chapter 10 worked examples: reproduces every number printed in Examples 10.1 to 10.6.
 
 Run:  python3 worked_examples.py
-Requires numpy only. Writes CSV data for the data figures of Chapter 10.
+Requires numpy and scipy. Writes CSV data for the data figures of Chapter 10.
 
 Parameters marked PUBLISHED are taken from the cited source; parameters marked
 ILLUSTRATIVE are stated assumptions varied in the exercises.
@@ -10,6 +10,7 @@ import csv
 import math
 
 import numpy as np
+from scipy.special import gammaincinv
 
 
 def write_csv(name, header, rows):
@@ -256,6 +257,15 @@ def example_10_3():
             d = rss_dmin(v, v, **p)
             print(f"  {kmh} km/h, {name}: d_min {d:.1f} m, time gap {d/v:.2f} s, lane capacity {capacity_from_d(d, v):.0f} veh/h")
         print(f"  {kmh} km/h, two second rule: {2*v:.1f} m, capacity {capacity_from_d(2*v, v):.0f} veh/h")
+        d = {n: rss_dmin(v, v, **p) for n, p in RSS_SETS.items()}
+        print(f"  {kmh} km/h, distance added to matched braking by the braking difference "
+              f"{d['conservative']-d['matched braking']:.1f} m, by one more second of response "
+              f"{d['human reaction']-d['matched braking']:.1f} m")
+    lo, hi = 5.0, 40.0
+    for _ in range(60):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if rss_dmin(m, m, **RSS_SETS["conservative"]) < 2 * m else (lo, m)
+    print(f"  the conservative distance exceeds the two second rule above {hi*3.6:.0f} km/h")
 
 
 def capacity_from_d(d, v, length=4.5):
@@ -346,6 +356,42 @@ def run_shield(p_bad, shield, gap_bias=0.0, hours=100.0, seed=5, dt=0.1, assumed
     return collisions, interventions * dt / hours     # seconds of filter braking per hour
 
 
+def run_shield_many(assumed, p_bad=6.0, vehicles=4000, hours=5.0, seed=55, dt=0.1):
+    """The model of run_shield with an accurate gap, for many vehicles in parallel; returns collisions."""
+    rng = np.random.default_rng(seed)
+    n = vehicles
+    v, vl, gap = np.full(n, 25.0), np.full(n, 25.0), np.full(n, 40.0)
+    lead, bad, b_lead = np.zeros(n), np.zeros(n), np.zeros(n)
+    p = assumed
+    collisions = 0
+    for _ in range(int(hours * 3600 / dt)):
+        u = rng.random((2, n))
+        start = (lead <= 0) & (u[0] < dt / 120.0)
+        if start.any():
+            lead[start] = 3.0
+            b_lead[start] = 4.0 + 4.0 * rng.random(int(start.sum()))
+        braking = lead > 0
+        al = np.where(braking, -b_lead, 0.5 * (25.0 - vl))
+        lead[braking] -= dt
+        bad[(bad <= 0) & (u[1] < p_bad * dt / 3600.0)] = 4.0
+        failing = bad > 0
+        a = np.where(failing, 0.5, 0.6 * (gap - 5.0 - 1.2 * v) / 5.0 + 0.8 * (vl - v))
+        bad[failing] -= dt
+        a = np.minimum(np.maximum(a, -8.0), 2.0)
+        vn = v + dt * np.maximum(a, 0.0)
+        dmin = (vn * p["rho"] + 0.5 * p["amax"] * p["rho"] ** 2
+                + (vn + p["rho"] * p["amax"]) ** 2 / (2 * p["bmin"]) - vl ** 2 / (2 * p["bmax"]))
+        a = np.where((gap < dmin) & (a > -p["bmin"]), -p["bmin"], a)
+        vl = np.maximum(vl + dt * al, 0.0)
+        v = np.maximum(v + dt * a, 0.0)
+        gap = gap + dt * (vl - v)
+        hit = gap <= 0.0
+        if hit.any():
+            collisions += int(hit.sum())
+            gap[hit], v[hit], vl[hit], lead[hit], bad[hit] = 40.0, 25.0, 25.0, 0.0, 0.0
+    return collisions
+
+
 def example_10_5(hours=50.0):
     print(f"Example 10.5  learned planner behind a safety filter ({hours:.0f} simulated hours each)")
     for p_bad in (0.0, 6.0):
@@ -362,6 +408,8 @@ def example_10_5(hours=50.0):
     wrong["bmax"] = 5.0
     c, i = run_shield(6.0, True, hours=hours, assumed=wrong)
     print(f"  filter assumes the lead brakes at most 5 m/s^2 (true up to 8): collisions {c}, filter active {i:.1f} s per hour")
+    for lab, par in (("correct", SHIELD), ("wrong", wrong)):
+        print(f"  20000 simulated hours, filter with the {lab} assumption: collisions {run_shield_many(par)}")
     write_csv("fig10_06_data.csv", ["gap_overestimate", "collisions_per_50h", "filter_seconds_per_h"], rows)
 
 
@@ -376,45 +424,19 @@ BENCH = {   # human benchmark rates per million miles
 
 
 def poisson_upper(k, alpha=0.05):
-    """One sided upper confidence bound for a Poisson mean with k observed events:
-    half the chi square quantile with 2k + 2 degrees of freedom (exact for k <= 60 by bisection
-    on the log probabilities; Wilson and Hilferty approximation above)."""
-    if k == 0:
-        return -math.log(alpha)
-    if k > 60:
-        nu = 2 * k + 2
-        z = 1.6448536269514722 if abs(alpha - 0.05) < 1e-12 else _z(1 - alpha)
-        return 0.5 * nu * (1 - 2 / (9 * nu) + z * math.sqrt(2 / (9 * nu))) ** 3
-    lo, hi = 0.0, 10.0 * (k + 5)
-    for _ in range(200):
-        m = (lo + hi) / 2
-        logs = [-m + i * math.log(m) - math.lgamma(i + 1) for i in range(k + 1)]
-        mx = max(logs)
-        cdf = math.exp(mx) * sum(math.exp(x - mx) for x in logs)
-        if cdf > alpha:
-            lo = m
-        else:
-            hi = m
-    return hi
-
-
-def _z(p):
-    from statistics import NormalDist
-    return NormalDist().inv_cdf(p)
+    """One sided upper confidence bound for a Poisson mean with k observed events: half the chi square
+    quantile with 2k + 2 degrees of freedom. The formula extends to an expected number k that is not whole."""
+    return float(gammaincinv(k + 1.0, 1.0 - alpha))
 
 
 def miles_needed(rate_h, reduction, alpha=0.05):
-    """Smallest exposure (million miles) such that, when the fleet's true rate is (1 - reduction) rate_h
-    and the expected number of events is observed, the upper bound falls below rate_h."""
+    """Exposure (million miles) at which the upper bound equals rate_h, when the fleet's true rate is
+    (1 - reduction) rate_h and the expected number of events is observed."""
     r = (1 - reduction) * rate_h
-    lo, hi = 0.0, 1e5
-    for _ in range(100):
+    lo, hi = 1e-6, 1e5
+    for _ in range(200):
         m = (lo + hi) / 2
-        k = int(math.floor(r * m))
-        if poisson_upper(k, alpha) / m < rate_h:
-            hi = m
-        else:
-            lo = m
+        lo, hi = (lo, m) if poisson_upper(r * m, alpha) / m < rate_h else (m, hi)
     return hi
 
 
@@ -422,13 +444,13 @@ def example_10_6():
     print("Example 10.6  miles to demonstrate safety")
     print(f"  zero fatalities, 95% confidence below 1.09 per 100M miles: {-math.log(0.05)/1.09e-8/1e6:.0f} million miles")
     rows = []
-    for red in (0.2, 0.5, 0.8, 0.9):
+    for red in (0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9):
         row = [red]
         for name, rate in BENCH.items():
             mm = miles_needed(rate, red)
             row.append(round(mm, 2))
         rows.append(row)
-        print(f"  reduction {int(red*100)}%: " + ", ".join(f"{n} {v:.1f} million miles" for n, v in zip(BENCH, row[1:])))
+        print(f"  reduction {round(red*100)}% ({(1-red)*BENCH['fatal']*row[1]:.1f} events expected): " + ", ".join(f"{n} {v:.1f} million miles" for n, v in zip(BENCH, row[1:])))
     write_csv("fig10_07_data.csv", ["true_reduction"] + [f"million_miles_{k.replace(' ', '_')}" for k in BENCH], rows)
 
 

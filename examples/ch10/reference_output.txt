@@ -28,10 +28,13 @@ Example 10.3  RSS distance
   50 km/h, matched braking: d_min 9.6 m, time gap 0.69 s, lane capacity 3548 veh/h
   50 km/h, human reaction: d_min 30.8 m, time gap 2.22 s, lane capacity 1417 veh/h
   50 km/h, two second rule: 27.8 m, capacity 1549 veh/h
+  50 km/h, distance added to matched braking by the braking difference 13.3 m, by one more second of response 21.2 m
   100 km/h, conservative: d_min 69.4 m, time gap 2.50 s, lane capacity 1353 veh/h
   100 km/h, matched braking: d_min 18.9 m, time gap 0.68 s, lane capacity 4282 veh/h
   100 km/h, human reaction: d_min 58.6 m, time gap 2.11 s, lane capacity 1586 veh/h
   100 km/h, two second rule: 55.6 m, capacity 1665 veh/h
+  100 km/h, distance added to matched braking by the braking difference 50.6 m, by one more second of response 39.7 m
+  the conservative distance exceeds the two second rule above 71 km/h
 
 Example 10.4  speed past a parked bus
   automated, 0.3 s: visible distance 8 m -> max safe speed 29.4 km/h
@@ -53,10 +56,16 @@ Example 10.5  learned planner behind a safety filter (50 simulated hours each)
   gap overestimated by 40%: collisions 1, filter active 34.3 s per hour
   gap overestimated by 60%: collisions 3, filter active 42.9 s per hour
   filter assumes the lead brakes at most 5 m/s^2 (true up to 8): collisions 0, filter active 0.3 s per hour
+  20000 simulated hours, filter with the correct assumption: collisions 0
+  20000 simulated hours, filter with the wrong assumption: collisions 1
 
 Example 10.6  miles to demonstrate safety
   zero fatalities, 95% confidence below 1.09 per 100M miles: 275 million miles
-  reduction 20%: fatal 5908.4 million miles, serious injury 292.7 million miles, any injury 16.8 million miles
-  reduction 50%: fatal 839.8 million miles, serious injury 41.6 million miles, any injury 2.7 million miles
-  reduction 80%: fatal 274.8 million miles, serious injury 13.6 million miles, any injury 0.8 million miles
-  reduction 90%: fatal 274.8 million miles, serious injury 13.6 million miles, any injury 0.8 million miles
+  reduction 20% (55.7 events expected): fatal 6389.7 million miles, serious injury 316.6 million miles, any injury 17.9 million miles
+  reduction 30% (21.9 events expected): fatal 2876.3 million miles, serious injury 142.5 million miles, any injury 8.0 million miles
+  reduction 40% (10.7 events expected): fatal 1636.7 million miles, serious injury 81.1 million miles, any injury 4.6 million miles
+  reduction 50% (5.8 events expected): fatal 1058.4 million miles, serious injury 52.4 million miles, any injury 3.0 million miles
+  reduction 60% (3.2 events expected): fatal 741.9 million miles, serious injury 36.8 million miles, any injury 2.1 million miles
+  reduction 70% (1.8 events expected): fatal 549.6 million miles, serious injury 27.2 million miles, any injury 1.5 million miles
+  reduction 80% (0.9 events expected): fatal 423.9 million miles, serious injury 21.0 million miles, any injury 1.2 million miles
+  reduction 90% (0.4 events expected): fatal 337.2 million miles, serious injury 16.7 million miles, any injury 0.9 million miles
