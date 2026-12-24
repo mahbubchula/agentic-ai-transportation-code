@@ -79,7 +79,7 @@ def example_13_1(draws=2000, seed=2):
     pt_change = (cut[1] / base[1] - 1)
     print(f"  base shares car {base[0]:.3f}, transit {base[1]:.3f}, active {base[2]:.3f}")
     print(f"  25% fare cut ({FARE:.2f} to {FARE*0.75:.2f}): transit share {cut[1]:.3f}, change {pt_change:+.1%} "
-          f"(arc elasticity {pt_change/(-0.25):.2f})")
+          f"(arc elasticity {pt_change/(1 + pt_change/2)/(-0.25/0.875):.2f})")
     rng = np.random.default_rng(seed)
     cov = np.diag([SE["b_time"] ** 2, SE["b_cost"] ** 2, SE["asc_pt"] ** 2, SE["asc_act"] ** 2])
     cov[0, 1] = cov[1, 0] = CORR_TC * SE["b_time"] * SE["b_cost"]
@@ -217,6 +217,23 @@ def example_13_3():
 TRUE_CMF = 0.85
 
 
+def mean_eb_new_networks(reps=2000, seed=11):
+    """Mean empirical Bayes estimate when every study draws a new network from the same distributions."""
+    rng = np.random.default_rng(seed)
+    adj = 1.03 ** SPF_B
+    out = []
+    for _ in range(reps):
+        m = SPF_A * rng.lognormal(math.log(15000), 0.5, N_SITES) ** SPF_B
+        mu = m * rng.gamma(1 / K_OD, K_OD, N_SITES)
+        n1 = rng.poisson(mu * YEARS)
+        sel = np.argsort(-n1)[:TOP]
+        after = rng.poisson(mu[sel] * adj * YEARS * TRUE_CMF).sum()
+        eb, w = eb_estimate(n1[sel], m[sel], YEARS)
+        pi, var = adj * eb.sum(), adj ** 2 * ((1 - w) * eb).sum()
+        out.append(after / pi / (1 + var / pi ** 2))
+    return np.mean(out)
+
+
 def example_13_4(reps=500):
     print("=" * 72)
     print("Example 13.4  Evaluating a treatment at sites chosen for their crash record")
@@ -243,6 +260,7 @@ def example_13_4(reps=500):
     print(f"  naive before and after: mean estimate {np.mean(naive):.3f} (apparent reduction {1-np.mean(naive):.0%})")
     print(f"  empirical Bayes: mean estimate {np.mean(ebest):.3f} (reduction {1-np.mean(ebest):.0%}); "
           f"95% interval covers the truth in {np.mean(cover):.0%} of studies")
+    print(f"  empirical Bayes, new network in each of 2000 studies: mean estimate {mean_eb_new_networks():.3f}")
     write_csv("fig13_06_data.csv", ["study", "naive", "empirical_bayes"],
               [[i, round(a, 4), round(b, 4)] for i, (a, b) in enumerate(zip(naive, ebest))])
 
@@ -289,6 +307,8 @@ def example_13_5(reps=2000, seed=8):
         var = q ** 2 * ppv * (1 - ppv) / npos + (1 - q) ** 2 * fom * (1 - fom) / nneg
         res["Stratified audit"].append(est)
         cover["Stratified audit"].append(abs(est - truth.mean()) <= 1.96 * math.sqrt(var))
+    lo, hi = binom.ppf([0.025, 0.975], AUDIT, PREV) / AUDIT
+    print(f"  the random audit alone, without the coded data: middle 95% of estimates {lo:.4f} to {hi:.4f}")
     rows = []
     for k, v in res.items():
         v = np.array(v, float)
