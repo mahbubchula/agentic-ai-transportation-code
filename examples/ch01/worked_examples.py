@@ -1,11 +1,11 @@
-"""Chapter 1 worked examples: reproduces every number printed in Examples 1.2 and 1.3.
+"""Chapter 1 worked examples: reproduces every number printed in Examples 1.3 and 1.4.
 
 Run:  python3 worked_examples.py
 Requires only the Python standard library.
 """
 
 # ---------------------------------------------------------------------------
-# Example 1.2  Price of bounded authority at a two phase signal
+# Example 1.3  Price of bounded authority at a two phase signal
 # Webster (1958) delay, first two terms:
 #   d_i = C (1 - lam_i)^2 / (2 (1 - y_i)) + x_i^2 / (2 q_i (1 - x_i))
 #   lam_i = g_i / C,  y_i = q_i / s,  x_i = q_i C / (s g_i)   (q in veh/s)
@@ -51,7 +51,7 @@ def example_1_2():
     y1, y2 = q1 / s, q2 / s
     Y = y1 + y2
     c0 = (1.5 * L + 5) / (1 - Y)
-    print("Example 1.2")
+    print("Example 1.3")
     print(f"  flow ratios y1={y1:.3f}, y2={y2:.3f}, Y={Y:.3f}; Webster optimal cycle C0={c0:.1f} s")
     g1_full, D_full = argmin_on(30.0, G - G2_MIN)
     lo, hi = APPROVED_G1 - AUTH_BAND, APPROVED_G1 + AUTH_BAND
@@ -72,7 +72,7 @@ def example_1_2():
 
 
 # ---------------------------------------------------------------------------
-# Example 1.3  Reliability of a multistep workflow (Proposition 1.4)
+# Example 1.4  Reliability of a multistep workflow (Proposition 1.3)
 # ---------------------------------------------------------------------------
 def step_outcomes(p, d, f, r):
     q = p * f + (1 - p) * d            # probability one attempt is flagged
@@ -97,7 +97,7 @@ def workflow(p, k, d, f, r):
 
 def example_1_3():
     k = 8
-    print("Example 1.3")
+    print("Example 1.4")
     for p in (0.95, 0.99):
         print(f"  p={p}: no verifier success p^k = {p**k:.3f}")
         for d, label in ((0.90, "independent verifier"), (0.45, "common mode, rho=0.5")):

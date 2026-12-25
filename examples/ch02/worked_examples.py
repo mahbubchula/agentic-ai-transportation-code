@@ -41,7 +41,7 @@ def example_2_1():
 
 
 # ---------------------------------------------------------------------------
-# Proposition 2.3 check: decay of information in a stale observation
+# Proposition 2.2 check: decay of information in a stale observation
 # ---------------------------------------------------------------------------
 def stale_gap(d):
     """P(x_{t+d}=B | x_t=B) - P(x_{t+d}=B | x_t=F) for the chain of Example 2.1."""
@@ -53,7 +53,7 @@ def stale_gap(d):
 
 
 def check_prop_2_3():
-    print("Proposition 2.3 check (gap equals (1-a-b)^d)")
+    print("Proposition 2.2 check (gap equals (1-a-b)^d)")
     for d in (1, 2, 3, 6):
         print(f"  d={d}: gap={stale_gap(d):.4f}, (1-a-b)^d={(1-A_FB-B_BF)**d:.4f}")
 

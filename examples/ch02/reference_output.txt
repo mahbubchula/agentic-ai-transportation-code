@@ -6,7 +6,7 @@ Example 2.1
   t=4 obs=N predicted=0.563 posterior=0.185 meter=no
   t=5 obs=C predicted=0.211 posterior=0.603 meter=yes
   t=6 obs=C predicted=0.462 posterior=0.829 meter=yes
-Proposition 2.3 check (gap equals (1-a-b)^d)
+Proposition 2.2 check (gap equals (1-a-b)^d)
   d=1: gap=0.6000, (1-a-b)^d=0.6000
   d=2: gap=0.3600, (1-a-b)^d=0.3600
   d=3: gap=0.2160, (1-a-b)^d=0.2160
